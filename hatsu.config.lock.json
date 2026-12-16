@@ -21,11 +21,7 @@
                 "name": "rc",
                 "rank": 1,
                 "preRelease": "-rc.N",
-                "supports": [
-                    "major",
-                    "minor",
-                    "patch"
-                ],
+                "supports": ["major", "minor", "patch"],
                 "targets": {
                     "npm": {
                         "exact": true,
@@ -42,11 +38,7 @@
                 "name": "stable",
                 "rank": 2,
                 "preRelease": null,
-                "supports": [
-                    "major",
-                    "minor",
-                    "patch"
-                ],
+                "supports": ["major", "minor", "patch"],
                 "targets": {
                     "npm": {
                         "exact": true,
@@ -87,11 +79,7 @@
                         {
                             "path": "bun.lock",
                             "kind": "lockfile",
-                            "refresh": [
-                                "bun",
-                                "install",
-                                "--lockfile-only"
-                            ]
+                            "refresh": ["bun", "install", "--lockfile-only"]
                         }
                     ],
                     "changelog": {
@@ -134,21 +122,13 @@
         },
         "publish": {
             "enabled": true,
-            "verify": [
-                [
-                    "omni",
-                    "run",
-                    "build"
-                ]
-            ],
+            "verify": [["omni", "run", "build"]],
             "publishers": [
                 {
                     "id": "npm",
                     "adapter": "npm",
                     "order": 1,
-                    "groups": [
-                        "core"
-                    ],
+                    "groups": ["core"],
                     "options": {
                         "provenance": true,
                         "packages": [

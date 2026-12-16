@@ -26,5 +26,9 @@ tasks:
   publish:
     enabled: true
 
+  check:lint:
+    dependencies:
+      append: [build]
+
 meta:
   publish: true
