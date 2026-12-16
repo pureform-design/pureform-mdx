@@ -37,6 +37,10 @@ jobs:
       - name: Check generated workflows
         run: node "$RUNNER_TEMP/hatsu.mjs" ci check
 
+      # Type-aware lint resolves the packages' built declarations, which a fresh checkout lacks.
+      - name: Build packages for type-aware lint
+        run: omni -i run -f=failed -p @pureform-mdx/core -p @pureform-mdx/vite -p @pureform-mdx/solid -p @pureform-mdx/react build
+
       - name: Check (format, lint, types)
         run: omni -i run -f=failed check
 
