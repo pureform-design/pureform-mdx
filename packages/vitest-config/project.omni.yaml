@@ -16,7 +16,9 @@ dependencies:
   - "@pureform-mdx/tsconfig"
 
 tasks:
-  publish: bun publish --tolerate-republish
+  publish:
+    exec: bun publish --tolerate-republish
+
   test:
     exec: ""
     dependencies:
