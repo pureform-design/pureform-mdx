@@ -20,19 +20,35 @@ const DEFAULT_TITLES: Record<CalloutTone, string> = {
     danger: "Danger",
 };
 
-function toneAccent(tone: CalloutTone, tokens: MdxTokens): string {
+function containerColor(tone: CalloutTone, tokens: MdxTokens) {
     switch (tone) {
         case "info":
-            return tokens.info;
+            return tokens.infoContainer;
         case "tip":
-            return tokens.success;
+            return tokens.successContainer;
         case "warning":
-            return tokens.warning;
+            return tokens.warningContainer;
         case "danger":
-            return tokens.error;
+            return tokens.errorContainer;
         case "note":
         default:
-            return tokens.primary;
+            return tokens.primaryContainer;
+    }
+}
+
+function onContainerColor(tone: CalloutTone, tokens: MdxTokens) {
+    switch (tone) {
+        case "info":
+            return tokens.onInfoContainer;
+        case "tip":
+            return tokens.onSuccessContainer;
+        case "warning":
+            return tokens.onWarningContainer;
+        case "danger":
+            return tokens.onErrorContainer;
+        case "note":
+        default:
+            return tokens.onPrimaryContainer;
     }
 }
 
@@ -43,7 +59,8 @@ function toneAccent(tone: CalloutTone, tokens: MdxTokens): string {
 export function Callout(props: CalloutProps): JSX.Element {
     const tokens = useMdxTokens();
     const tone = () => props.tone ?? "note";
-    const accent = () => toneAccent(tone(), tokens());
+    const container = () => containerColor(tone(), tokens());
+    const onContainer = () => onContainerColor(tone(), tokens());
     const heading = () => props.title ?? DEFAULT_TITLES[tone()];
 
     return (
@@ -54,6 +71,8 @@ export function Callout(props: CalloutProps): JSX.Element {
             style={{
                 margin: "1.25rem 0",
                 padding: "0.875rem 1rem",
+                "background-color": container(),
+                color: onContainer(),
             }}
         >
             <Show when={heading()}>
@@ -63,7 +82,6 @@ export function Callout(props: CalloutProps): JSX.Element {
                     style={{
                         display: "block",
                         "margin-bottom": "0.25rem",
-                        color: accent(),
                         "font-weight": 600,
                     }}
                 >
