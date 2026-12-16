@@ -13,7 +13,8 @@
         "directory": "packages/core"
     },
     "files": [
-        "dist"
+        "dist",
+        "mdx.d.ts"
     ],
     "type": "module",
     "sideEffects": false,
@@ -27,6 +28,9 @@
             "types": "./dist/rehype/index.d.ts",
             "import": "./dist/rehype.mjs",
             "require": "./dist/rehype.mjs"
+        },
+        "./mdx": {
+            "types": "./mdx.d.ts"
         },
         "./markdown": {
             "types": "./dist/markdown/index.d.ts",
