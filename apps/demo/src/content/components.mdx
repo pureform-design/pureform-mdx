@@ -1,0 +1,103 @@
+---
+title: Components Showcase
+description: Built-in Markdown/GFM elements and docs UI components backed by pureform.
+---
+
+# Components Showcase
+
+Every Markdown element below is rendered by your host app's pureform components. Return to [Getting Started](./getting-started.mdx) anytime.
+
+## Tables
+
+Markdown tables render using pureform's `Table.Root`, `Table.Header`, `Table.Body`, `Table.HeaderRow`, `Table.Row`, `Table.HeaderCell`, and `Table.Cell`:
+
+| Markdown Element  | Pureform Component | Notes                                        |
+| ----------------- | ------------------ | -------------------------------------------- |
+| `h1`–`h6`, `p`    | `Text`             | Material 3 typography scale + `#` anchors    |
+| `hr`              | `Separator`        | Theme divider                                |
+| `table`           | `Table.*`          | Automatic header/body/footer section context |
+| `input[checkbox]` | `Checkbox`         | GFM task list items                          |
+| `pre`             | `CopyButton`       | Title/language header + Shiki highlighting   |
+
+## Task Lists
+
+GFM task lists render with pureform's `Checkbox`:
+
+- [x] Compile-time `toc` export (`export const toc`)
+- [x] Ambient `*.mdx` TypeScript declarations
+- [x] GitHub-style Markdown alerts (`> [!NOTE]`, `> [!TIP]`, etc.)
+- [x] Ergonomic `<MdxTabs>` & `<MdxAccordion>` wrappers
+- [x] Relative `.mdx` link normalization
+- [x] Optional Shiki dual-theme syntax highlighting
+
+## Accordions
+
+<MdxAccordion collapsible defaultValue={["q1"]}>
+    <MdxAccordionItem
+        value="q1"
+        title="How does host theme consumption work?"
+        description="Zero CSS adapter lock-in"
+    >
+        `useMdxTokens()` reads `registry.vars.tokenPrefix` from the nearest
+        `PureformProvider`, so Panda, Tailwind, and plain CSS hosts all work
+        seamlessly.
+    </MdxAccordionItem>
+    <MdxAccordionItem
+        value="q2"
+        title="Does this work with React 19 too?"
+        description="Full parity with Solid 2"
+    >
+        Yes! `@pureform-mdx/react` mirrors every component, hook, provider, and
+        docs helper for `@pureform/react`.
+    </MdxAccordionItem>
+</MdxAccordion>
+
+## Interactive Stepper
+
+For step-by-step wizards where one panel is active at a time, use `<MdxStepper>` backed by pureform's `Stepper`:
+
+<MdxStepper items={["Install", "Configure", "Deploy"]}>
+<MdxStepperStep index={0}>
+Install `@pureform-mdx/solid` and `@pureform-mdx/vite` alongside your host app's `@pureform/solid`.
+</MdxStepperStep>
+<MdxStepperStep index={1}>
+Add `pureformMdx({ syntaxHighlighting: true })` to `vite.config.ts` and wrap your docs view in `MDXProvider`.
+</MdxStepperStep>
+<MdxStepperStep index={2}>
+Run `vite build` to emit static assets with compile-time Shiki highlighting and zero runtime Markdown parsing.
+</MdxStepperStep>
+</MdxStepper>
+
+## Inline Elements & Callouts
+
+You can press <kbd>Ctrl</kbd> + <kbd>K</kbd>, highlight <mark>important tokens</mark>, show ~~deprecated APIs~~, or quote text:
+
+> Pureform components are written once as specs and rendered cleanly across Solid, React, and React Native.
+
+---
+
+<Callout tone="info" title="Standalone CodeBlock">
+    You can also render a standalone `<CodeBlock />` with pureform's
+    `CopyButton` outside fenced Markdown.
+</Callout>
+
+<CodeBlock
+    title="example.ts"
+    language="ts"
+    code={`import { createMdxComponents, docsComponents } from "@pureform-mdx/solid";\n\nexport const mdxComponents = createMdxComponents({\n    components: docsComponents,\n});`}
+/>
+
+<div
+    style={{
+        display: "flex",
+        "flex-wrap": "wrap",
+        gap: "0.75rem",
+        "align-items": "center",
+        "margin-top": "1rem",
+    }}
+>
+    <Badge>v0.1.0-rc.1</Badge>
+    <Chip label="Solid 2" />
+    <Chip label="React 19" />
+    <Chip label="Material 3" />
+</div>

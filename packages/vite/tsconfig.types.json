@@ -1,0 +1,10 @@
+{
+    "extends": "@pureform-mdx/tsconfig/types.json",
+    "compilerOptions": {
+        "types": ["node"],
+        "outDir": "./dist",
+        "rootDir": "./src"
+    },
+    "include": ["src"],
+    "exclude": ["src/**/*.spec.ts"]
+}

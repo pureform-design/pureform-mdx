@@ -1,0 +1,72 @@
+{
+    "name": "@pureform-mdx/react",
+    "version": "0.0.0",
+    "description": "React 19 MDX provider, builtin pureform element renderers, and docs components",
+    "homepage": "https://github.com/pureform-design/pureform-mdx#readme",
+    "bugs": {
+        "url": "https://github.com/pureform-design/pureform-mdx/issues"
+    },
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/pureform-design/pureform-mdx.git",
+        "directory": "packages/react"
+    },
+    "files": [
+        "dist",
+        "mdx.d.ts"
+    ],
+    "type": "module",
+    "sideEffects": false,
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.mjs"
+        },
+        "./provider": {
+            "types": "./dist/provider.d.ts",
+            "import": "./dist/provider.mjs"
+        },
+        "./docs": {
+            "types": "./dist/docs/index.d.ts",
+            "import": "./dist/docs.mjs"
+        },
+        "./mdx": {
+            "types": "./mdx.d.ts"
+        }
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "dependencies": {
+        "@pureform-mdx/core": "workspace:^"
+    },
+    "devDependencies": {
+        "@pureform-mdx/oxlint-config": "workspace:^",
+        "@pureform-mdx/tsconfig": "workspace:^",
+        "@pureform-mdx/vite-config": "workspace:^",
+        "@pureform-mdx/vitest-config": "workspace:^",
+        "@pureform/react": "catalog:",
+        "@pureform/styling": "catalog:",
+        "@pureform/styling-web": "catalog:",
+        "@testing-library/dom": "catalog:",
+        "@testing-library/jest-dom": "catalog:",
+        "@testing-library/react": "catalog:",
+        "@types/react": "catalog:",
+        "@types/react-dom": "catalog:",
+        "@vitejs/plugin-react": "catalog:",
+        "jsdom": "catalog:",
+        "react": "catalog:",
+        "react-dom": "catalog:",
+        "typescript": "catalog:",
+        "vite": "catalog:",
+        "vitest": "catalog:"
+    },
+    "peerDependencies": {
+        "@pureform/react": "^0.1.0-rc.1",
+        "@pureform/styling": "^0.1.0-rc.1",
+        "@pureform/styling-web": "^0.1.0-rc.1",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0"
+    }
+}

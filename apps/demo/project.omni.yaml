@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/omni-oss/json-schemas/refs/heads/main/project.json
+name: "@pureform-mdx/demo"
+
+extends:
+  - "@workspace/omni/presets/ts-vite-app.omni.yaml"
+
+dependencies:
+  append:
+    - "@pureform-mdx/tsconfig"
+    - "@pureform-mdx/core"
+    - "@pureform-mdx/vite"
+    - "@pureform-mdx/solid"
+
+tasks:
+  test:unit:
+    enabled: false
+
+  test:integration:
+    enabled: false
+
+  test:e2e:
+    enabled: false
+
+  test:
+    enabled: false
+
+  build:
+    enabled: true
+
+  publish:
+    enabled: false
+
+meta:
+  publish: false

@@ -1,0 +1,36 @@
+{
+    "name": "@pureform-mdx/demo",
+    "version": "0.0.0",
+    "private": true,
+    "license": "MIT",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "@pureform-mdx/core": "workspace:^",
+        "@pureform-mdx/solid": "workspace:^",
+        "@pureform/core": "catalog:",
+        "@pureform/css-adapter": "catalog:",
+        "@pureform/material": "catalog:",
+        "@pureform/preset": "catalog:",
+        "@pureform/solid": "catalog:",
+        "@pureform/styling": "catalog:",
+        "@pureform/styling-web": "catalog:",
+        "@pureform/theme": "catalog:",
+        "@solidjs/web": "catalog:",
+        "solid-js": "catalog:"
+    },
+    "devDependencies": {
+        "@pureform-mdx/tsconfig": "workspace:^",
+        "@pureform-mdx/vite": "workspace:^",
+        "@pureform/bundler": "catalog:",
+        "@shikijs/rehype": "catalog:",
+        "@solidjs/vite-plugin": "catalog:",
+        "@types/node": "catalog:",
+        "typescript": "catalog:",
+        "vite": "catalog:"
+    }
+}

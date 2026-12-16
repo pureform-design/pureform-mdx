@@ -1,0 +1,192 @@
+@import "../.pureform/styles.css";
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--pf-colors-surface, #fef7ff);
+    color: var(--pf-colors-on-surface, #1d1b20);
+    font-family: var(--pf-fonts-plain, system-ui, sans-serif);
+}
+
+.demo-shell {
+    min-height: 100dvh;
+    background-color: var(--pf-colors-surface, #fef7ff);
+    color: var(--pf-colors-on-surface, #1d1b20);
+}
+
+.demo-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--pf-colors-surface-container, #f3edf7);
+    border-bottom: 1px solid var(--pf-colors-outline-variant, #cac4d0);
+}
+
+.demo-brand {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    white-space: nowrap;
+}
+
+.demo-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.demo-grid {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr) 15rem;
+    gap: 2rem;
+    max-width: 82rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    align-items: start;
+}
+
+.demo-sidebar,
+.demo-toc {
+    position: sticky;
+    top: 4.5rem;
+}
+
+.demo-nav-heading {
+    margin-bottom: 0.5rem;
+    color: var(--pf-colors-on-surface-variant, #49454f);
+}
+
+.demo-nav-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.25rem;
+    border: none;
+    border-radius: var(--pf-radii-small, 8px);
+    background: transparent;
+    color: var(--pf-colors-on-surface, #1d1b20);
+    font: inherit;
+    cursor: pointer;
+}
+
+.demo-nav-item[data-active] {
+    background-color: var(--pf-colors-secondary-container, #e8def8);
+    color: var(--pf-colors-on-secondary-container, #1d192b);
+    font-weight: 600;
+}
+
+.demo-article {
+    min-width: 0;
+}
+
+.demo-toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.demo-toc-list li {
+    margin-bottom: 0.375rem;
+}
+
+.demo-toc-list a {
+    color: var(--pf-colors-on-surface-variant, #49454f);
+    text-decoration: none;
+    font-size: 0.875rem;
+}
+
+.demo-toc-list a:hover {
+    color: var(--pf-colors-primary, #6750a4);
+    text-decoration: underline;
+}
+
+/* Shiki dual light/dark theme integration with pureform's .light / .dark classes */
+.shiki,
+.shiki span {
+    color: var(--shiki-light);
+}
+
+html.dark .shiki,
+html.dark .shiki span {
+    color: var(--shiki-dark);
+}
+
+/* Line highlighting ({2,6}) & line numbers (showLineNumbers) */
+pre:has(code .line) {
+    padding-inline: 0 !important;
+}
+
+pre:has(code .line) code {
+    display: grid;
+    min-width: 100%;
+    width: max-content;
+}
+
+pre code .line {
+    display: block;
+    padding-inline: 1rem;
+}
+
+pre[data-line-numbers] code {
+    counter-reset: line;
+}
+
+pre[data-line-numbers] code .line::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 1.75rem;
+    margin-inline-end: 1rem;
+    text-align: right;
+    color: var(--pf-colors-on-surface-variant, #79747e);
+    opacity: 0.65;
+    user-select: none;
+}
+
+pre code .line[data-highlighted] {
+    background-color: var(
+        --pf-colors-primary-container,
+        rgba(103, 80, 164, 0.16)
+    );
+    border-inline-start: 3px solid var(--pf-colors-primary, #6750a4);
+    padding-inline-start: calc(1rem - 3px);
+}
+
+@media (max-width: 1024px) {
+    .demo-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 1.25rem 1rem;
+        gap: 1.5rem;
+    }
+
+    .demo-sidebar,
+    .demo-toc {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .demo-topbar {
+        position: static;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.625rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .demo-controls {
+        width: 100%;
+    }
+}

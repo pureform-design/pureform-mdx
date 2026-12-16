@@ -1,0 +1,62 @@
+{
+    "name": "@pureform-mdx/vite",
+    "version": "0.0.0",
+    "description": "Vite and @mdx-js/rollup preset for pureform MDX sites",
+    "homepage": "https://github.com/pureform-design/pureform-mdx#readme",
+    "bugs": {
+        "url": "https://github.com/pureform-design/pureform-mdx/issues"
+    },
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/pureform-design/pureform-mdx.git",
+        "directory": "packages/vite"
+    },
+    "files": [
+        "dist"
+    ],
+    "type": "module",
+    "sideEffects": false,
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.mjs",
+            "require": "./dist/index.mjs"
+        }
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "dependencies": {
+        "@mdx-js/rollup": "catalog:",
+        "@pureform-mdx/core": "workspace:^",
+        "@types/hast": "catalog:",
+        "remark-frontmatter": "catalog:",
+        "remark-gfm": "catalog:",
+        "remark-mdx-frontmatter": "catalog:",
+        "unified": "catalog:"
+    },
+    "devDependencies": {
+        "@pureform-mdx/tsconfig": "workspace:^",
+        "@pureform-mdx/vite-config": "workspace:^",
+        "@pureform-mdx/vitest-config": "workspace:^",
+        "@pureform/styling-web": "catalog:",
+        "@shikijs/rehype": "catalog:",
+        "@types/node": "catalog:",
+        "typescript": "catalog:",
+        "vite": "catalog:",
+        "vitest": "catalog:"
+    },
+    "peerDependencies": {
+        "@shikijs/rehype": ">=3.0.0",
+        "vite": ">=6.0.0"
+    },
+    "peerDependenciesMeta": {
+        "@shikijs/rehype": {
+            "optional": true
+        },
+        "vite": {
+            "optional": true
+        }
+    }
+}

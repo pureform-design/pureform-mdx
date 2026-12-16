@@ -1,0 +1,63 @@
+{
+    "name": "@pureform-mdx/core",
+    "version": "0.0.0",
+    "description": "Framework-agnostic MDX helpers, pureform token utilities, and rehype plugins",
+    "homepage": "https://github.com/pureform-design/pureform-mdx#readme",
+    "bugs": {
+        "url": "https://github.com/pureform-design/pureform-mdx/issues"
+    },
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/pureform-design/pureform-mdx.git",
+        "directory": "packages/core"
+    },
+    "files": [
+        "dist"
+    ],
+    "type": "module",
+    "sideEffects": false,
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.mjs",
+            "require": "./dist/index.mjs"
+        },
+        "./rehype": {
+            "types": "./dist/rehype/index.d.ts",
+            "import": "./dist/rehype.mjs",
+            "require": "./dist/rehype.mjs"
+        },
+        "./markdown": {
+            "types": "./dist/markdown/index.d.ts",
+            "import": "./dist/markdown.mjs",
+            "require": "./dist/markdown.mjs"
+        }
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "dependencies": {
+        "@types/hast": "catalog:",
+        "remark-frontmatter": "catalog:",
+        "remark-gfm": "catalog:",
+        "remark-mdx": "catalog:",
+        "remark-parse": "catalog:",
+        "remark-stringify": "catalog:",
+        "unified": "catalog:",
+        "unist-util-visit": "catalog:",
+        "yaml": "catalog:"
+    },
+    "devDependencies": {
+        "@pureform-mdx/tsconfig": "workspace:^",
+        "@pureform-mdx/vite-config": "workspace:^",
+        "@pureform-mdx/vitest-config": "workspace:^",
+        "@pureform/styling-web": "catalog:",
+        "typescript": "catalog:",
+        "vite": "catalog:",
+        "vitest": "catalog:"
+    },
+    "peerDependencies": {
+        "@pureform/styling-web": "^0.1.0-rc.1"
+    }
+}

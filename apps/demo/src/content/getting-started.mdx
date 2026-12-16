@@ -1,0 +1,103 @@
+---
+title: Getting Started
+description: End-to-end showcase of pureform-mdx rendering Markdown, GFM, Shiki syntax highlighting, GitHub alerts, and pureform docs components.
+---
+
+# Getting Started with pureform-mdx
+
+`pureform-mdx` renders every standard Markdown and GFM element using your host app's **pureform** components and Material 3 theme tokens — automatically adapting to light/dark mode and runtime theme changes.
+
+> [!NOTE]
+> Try toggling **Light / Dark** or switching between **Default**, **Teal**, and **Amber** themes in the top bar — every heading, callout, code block, and interactive component updates live.
+
+## Installation
+
+Install the packages for your framework. Use the tabs below to copy the command for your package manager:
+
+<MdxTabs items={["Bun", "npm", "pnpm"]}>
+<MdxTab value="Bun">
+
+```sh title="terminal"
+bun add @pureform-mdx/solid @pureform-mdx/vite
+```
+
+</MdxTab>
+<MdxTab value="npm">
+
+```sh title="terminal"
+npm install @pureform-mdx/solid @pureform-mdx/vite
+```
+
+</MdxTab>
+<MdxTab value="pnpm">
+
+```sh title="terminal"
+pnpm add @pureform-mdx/solid @pureform-mdx/vite
+```
+
+</MdxTab>
+</MdxTabs>
+
+## Vite Configuration
+
+`pureformMdx()` defaults to `framework: "auto"` and detects Solid or React automatically from your Vite plugins and `package.json`:
+
+```ts title="vite.config.ts" {2,6} showLineNumbers
+import { pureformMdx } from "@pureform-mdx/vite";
+import solid from "@solidjs/vite-plugin";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+    plugins: [
+        pureformMdx({ syntaxHighlighting: true }),
+        solid({ extensions: [[".mdx", { typescript: false }]] }),
+    ],
+});
+```
+
+> [!TIP]
+> Passing `syntaxHighlighting: true` enables dual light/dark syntax highlighting (`--shiki-light` / `--shiki-dark`), line highlighting (`{2,6}`), and `showLineNumbers` while preserving pureform's `CopyButton`.
+
+## Quick Setup Steps
+
+<Steps>
+    <Step title="Wrap your app in PureformProvider">
+        Provide your generated Pureform registry once at the root of your application.
+    </Step>
+    <Step title="Provide MDX components">
+        Pass `createMdxComponents({ components: docsComponents })` into `MDXProvider`.
+    </Step>
+    <Step title="Import .mdx files directly">
+        Every `.mdx` file exports `default`, `frontmatter`, and `toc` with full TypeScript types via `@pureform-mdx/solid/mdx`.
+    </Step>
+</Steps>
+
+## GitHub-Style Alerts
+
+Standard Markdown alerts render as pureform `Callout` components with zero imports:
+
+> [!IMPORTANT]
+> `@pureform-mdx/solid` and `@pureform-mdx/react` peer on your host's `@pureform/*` packages so there is never a duplicate context or registry.
+
+> [!WARNING]
+> Make sure `pureformMdx()` is registered **before** `@solidjs/vite-plugin` in `vite.config.ts`.
+
+> [!CAUTION]
+> Always include `extensions: [[".mdx", { typescript: false }]]` on `@solidjs/vite-plugin` so Solid compiles JSX emitted by MDX.
+
+## Next Steps
+
+Links to sibling `.mdx` files like [Components Showcase](./components.mdx#tables) are automatically normalized (`./components#tabs`) so they work both on GitHub and in your docs app.
+
+<CardGroup columns={2}>
+    <DocCard
+        title="Components Showcase"
+        description="Explore pureform Tables, GFM Checkboxes, Accordions, Callouts, and Badges."
+        href="./components"
+    />
+    <DocCard
+        title="Pureform Repository"
+        description="Learn more about pureform's Material 3 specs and multi-target adapters."
+        href="https://github.com/pureform-design/pureform"
+    />
+</CardGroup>
