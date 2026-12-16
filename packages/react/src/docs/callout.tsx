@@ -21,45 +21,25 @@ const DEFAULT_TITLES: Record<CalloutTone, string> = {
     danger: "Danger",
 };
 
-function tonePalette(tone: CalloutTone, tokens: MdxTokens) {
+function toneAccent(tone: CalloutTone, tokens: MdxTokens): string {
     switch (tone) {
         case "info":
-            return {
-                accent: tokens.info,
-                bg: tokens.infoContainer,
-                fg: tokens.onInfoContainer,
-            };
+            return tokens.info;
         case "tip":
-            return {
-                accent: tokens.success,
-                bg: tokens.successContainer,
-                fg: tokens.onSuccessContainer,
-            };
+            return tokens.success;
         case "warning":
-            return {
-                accent: tokens.warning,
-                bg: tokens.warningContainer,
-                fg: tokens.onWarningContainer,
-            };
+            return tokens.warning;
         case "danger":
-            return {
-                accent: tokens.error,
-                bg: tokens.errorContainer,
-                fg: tokens.onErrorContainer,
-            };
+            return tokens.error;
         case "note":
         default:
-            return {
-                accent: tokens.primary,
-                bg: tokens.surfaceContainerLow,
-                fg: tokens.onSurface,
-            };
+            return tokens.primary;
     }
 }
 
 /**
  * Admonition / Callout component built on pureform's `Card.Root` and `Text`,
- * styled with the host theme's semantic color tokens.
+ * using calm surface tokens with a subtle semantic accent bar and title.
  */
 export function Callout({
     tone = "note",
@@ -67,7 +47,7 @@ export function Callout({
     children,
 }: CalloutProps): ReactNode {
     const tokens = useMdxTokens();
-    const palette = tonePalette(tone, tokens);
+    const accent = toneAccent(tone, tokens);
     const heading = title ?? DEFAULT_TITLES[tone];
 
     return (
@@ -77,29 +57,35 @@ export function Callout({
             data-pf-mdx-callout={tone}
             style={{
                 margin: "1.25rem 0",
-                padding: "1rem 1.25rem",
-                backgroundColor: palette.bg,
-                color: palette.fg,
-                borderColor: palette.accent,
-                borderInlineStart: `4px solid ${palette.accent}`,
-                borderRadius: tokens.radiusMedium,
+                padding: "0.875rem 1rem",
             }}
         >
             {heading ? (
                 <Text
                     as="div"
-                    textStyle="titleSmall"
+                    textStyle="labelLarge"
                     style={{
                         display: "block",
-                        marginBottom: "0.375rem",
-                        color: palette.fg,
+                        marginBottom: "0.25rem",
+                        color: accent,
                         fontWeight: 600,
                     }}
                 >
                     {heading}
                 </Text>
             ) : null}
-            <div style={{ color: palette.fg }}>{children}</div>
+            <Text
+                as="div"
+                textStyle="bodyMedium"
+                style={{
+                    display: "block",
+                    color: tokens.onSurfaceVariant,
+                    fontSize: "0.875rem",
+                    lineHeight: 1.55,
+                }}
+            >
+                {children}
+            </Text>
         </Card.Root>
     );
 }

@@ -7,6 +7,8 @@ import {
     parseCodeMeta,
     rehypeAlerts,
     rehypeCodeMeta,
+    rehypeCodeTabs,
+    rehypeDetailsAccordion,
     rehypeHeadingSlugs,
     rehypeMdxToc,
     rehypeRelativeLinks,
@@ -80,6 +82,10 @@ export interface PureformMdxOptions {
     readonly toc?: boolean | RehypeMdxTocOptions | undefined;
     /** Transform GitHub-style blockquote alerts (`> [!NOTE]`, `> [!TIP]`, etc.) into pureform `Callout`s. Defaults to `true`. */
     readonly alerts?: boolean | undefined;
+    /** Group consecutive fenced code blocks with `tab="..."` meta into `<MdxTabs>`. Defaults to `true`. */
+    readonly codeTabs?: boolean | undefined;
+    /** Upgrade GFM `<details><summary>...</summary>...</details>` elements into `<MdxAccordion>`. Defaults to `true`. */
+    readonly detailsAccordion?: boolean | undefined;
     /** Strip `.md`/`.mdx` extensions from relative links (`./guide.mdx#top` -> `./guide#top`). Defaults to `true`. */
     readonly relativeLinks?: boolean | RehypeRelativeLinksOptions | undefined;
     /** Lift fenced code block language, title, and raw code onto `<pre>` (`rehypeCodeMeta`). Defaults to `true`. */
@@ -262,6 +268,9 @@ function createLazyShikiPlugin(
                         if (parsed.title) {
                             node.properties["data-title"] = parsed.title;
                         }
+                        if (parsed.tab) {
+                            node.properties["data-tab"] = parsed.tab;
+                        }
                         if (
                             parsed.highlightLines &&
                             parsed.highlightLines.length > 0
@@ -331,6 +340,8 @@ export function createMdxRollupOptions(
         headingSlugs = true,
         toc = true,
         alerts = true,
+        codeTabs = true,
+        detailsAccordion = true,
         relativeLinks = true,
         codeMeta = true,
         syntaxHighlighting = false,
@@ -379,6 +390,12 @@ export function createMdxRollupOptions(
         rehypePlugins.push(createLazyShikiPlugin(syntaxHighlighting));
     } else if (codeMeta) {
         rehypePlugins.push(rehypeCodeMeta);
+    }
+    if (codeTabs) {
+        rehypePlugins.push(rehypeCodeTabs);
+    }
+    if (detailsAccordion) {
+        rehypePlugins.push(rehypeDetailsAccordion);
     }
     if (framework === "solid") {
         rehypePlugins.push(...extraRehypePlugins, rehypeSolidClassName);

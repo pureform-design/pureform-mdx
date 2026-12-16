@@ -55,6 +55,9 @@ export function rehypeCodeMeta(): (tree: Root) => void {
             if (parsed.title) {
                 node.properties["data-title"] = parsed.title;
             }
+            if (parsed.tab) {
+                node.properties["data-tab"] = parsed.tab;
+            }
             if (parsed.highlightLines && parsed.highlightLines.length > 0) {
                 node.properties["data-highlight-lines"] =
                     parsed.highlightLines.join(",");

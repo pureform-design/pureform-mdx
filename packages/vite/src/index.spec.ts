@@ -252,4 +252,58 @@ describe("pureformMdx vite plugin", () => {
 
         expect(resolved).toBe("/abs/intro.mdx?md");
     });
+
+    it('upgrades pure GFM `tab="..."` code blocks into <MdxTabs> and `<details><summary>` into <MdxAccordion>', async () => {
+        const plugin = pureformMdx({
+            framework: "solid",
+            syntaxHighlighting: true,
+        });
+        const transform =
+            typeof plugin.transform === "function"
+                ? plugin.transform
+                : plugin.transform?.handler;
+
+        const source = [
+            '```sh tab="Bun"',
+            "bun add @pureform-mdx/solid",
+            "```",
+            "",
+            '```sh tab="npm"',
+            "npm install @pureform-mdx/solid",
+            "```",
+            "",
+            "<details open>",
+            "<summary>How does theming work?</summary>",
+            "",
+            "Pureform tokens update automatically.",
+            "</details>",
+            "",
+            "<details>",
+            "<summary>Works with React?</summary>",
+            "",
+            "Yes.",
+            "</details>",
+        ].join("\n");
+
+        const result = await (
+            transform as (
+                code: string,
+                id: string,
+            ) => Promise<{ code: string } | null>
+        ).call({}, source, "/docs/gfm.mdx");
+
+        expect(result?.code).toContain('<MdxTabs items={["Bun", "npm"]}>');
+        expect(result?.code).toContain('<MdxTab value="Bun">');
+        expect(result?.code).toContain('<MdxTab value="npm">');
+        expect(result?.code).toContain(
+            "<MdxAccordion collapsible defaultValue={",
+        );
+        expect(result?.code).toContain('"how-does-theming-work"');
+        expect(result?.code).toContain(
+            '<MdxAccordionItem value="how-does-theming-work" title="How does theming work?">',
+        );
+        expect(result?.code).toContain(
+            '<MdxAccordionItem value="works-with-react" title="Works with React?">',
+        );
+    });
 });

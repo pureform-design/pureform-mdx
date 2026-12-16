@@ -5,6 +5,8 @@ import {
 import { dynamic } from "@solidjs/web";
 import type { Component } from "solid-js";
 
+import { MdxAccordion, MdxAccordionItem } from "../docs/mdx-accordion";
+import { MdxTab, MdxTabs } from "../docs/mdx-tabs";
 import type { MDXComponents } from "../provider";
 import { createCodeComponents } from "./code";
 import { createHeadingComponents } from "./headings";
@@ -59,6 +61,10 @@ export function createMdxComponents(
             copyButton: options.copyButton,
         }),
         ...createMediaComponents(),
+        MdxTabs,
+        MdxTab,
+        MdxAccordion,
+        MdxAccordionItem,
         ...options.components,
     };
 }

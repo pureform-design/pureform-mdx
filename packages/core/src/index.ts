@@ -20,6 +20,8 @@ export {
     normalizeRelativeMdxHref,
     rehypeAlerts,
     rehypeCodeMeta,
+    rehypeCodeTabs,
+    rehypeDetailsAccordion,
     rehypeHeadingSlugs,
     rehypeMdxToc,
     rehypeRelativeLinks,

@@ -138,11 +138,23 @@ export function createCodeComponents(
                             {title() ?? language() ?? ""}
                         </Text>
                         <Show when={showCopyButton}>
-                            <CopyButton
-                                value={codeValue()}
-                                size="xsmall"
-                                variant="standard"
-                            />
+                            <div
+                                style={{
+                                    display: "inline-flex",
+                                    "align-items": "center",
+                                    "flex-shrink": 0,
+                                }}
+                            >
+                                <CopyButton
+                                    value={codeValue()}
+                                    size="xsmall"
+                                    variant="standard"
+                                    style={{
+                                        // oxlint-disable-next-line solid/style-prop -- pureform CopyButton's `style` prop is keyed by slot name (`root`)
+                                        root: { padding: "0" },
+                                    }}
+                                />
+                            </div>
                         </Show>
                     </div>
                 </Show>

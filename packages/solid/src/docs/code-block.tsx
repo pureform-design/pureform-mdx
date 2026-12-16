@@ -58,11 +58,23 @@ export function CodeBlock(props: CodeBlockProps): JSX.Element {
                         {headerLabel()}
                     </Text>
                     <Show when={showCopy()}>
-                        <CopyButton
-                            value={props.code}
-                            size="xsmall"
-                            variant="standard"
-                        />
+                        <div
+                            style={{
+                                display: "inline-flex",
+                                "align-items": "center",
+                                "flex-shrink": 0,
+                            }}
+                        >
+                            <CopyButton
+                                value={props.code}
+                                size="xsmall"
+                                variant="standard"
+                                style={{
+                                    // oxlint-disable-next-line solid/style-prop -- pureform CopyButton's `style` prop is keyed by slot name (`root`)
+                                    root: { padding: "0" },
+                                }}
+                            />
+                        </div>
                     </Show>
                 </div>
             </Show>

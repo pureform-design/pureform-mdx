@@ -63,11 +63,20 @@ export function CodeBlock({
                         {headerLabel}
                     </Text>
                     {copyable ? (
-                        <CopyButton
-                            value={code}
-                            size="xsmall"
-                            variant="standard"
-                        />
+                        <div
+                            style={{
+                                display: "inline-flex",
+                                alignItems: "center",
+                                flexShrink: 0,
+                            }}
+                        >
+                            <CopyButton
+                                value={code}
+                                size="xsmall"
+                                variant="standard"
+                                style={{ root: { padding: 0 } }}
+                            />
+                        </div>
                     ) : null}
                 </div>
             ) : null}

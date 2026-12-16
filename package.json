@@ -17,7 +17,8 @@
         "test": "omni run test",
         "lint": "omni run check:lint",
         "format": "oxfmt --write .",
-        "format:check": "oxfmt --check ."
+        "format:check": "oxfmt --check .",
+        "hooks:install": "sh -c 'node \"$(realpath node_modules/.bin/hatsu)\" hooks install --command \"node \\$(realpath node_modules/.bin/hatsu)\"'"
     },
     "dependencies": {
         "@pureform-mdx/oxfmt-config": "workspace:^",

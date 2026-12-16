@@ -1,5 +1,7 @@
 export { rehypeAlerts } from "./alerts";
 export { rehypeCodeMeta } from "./code-meta";
+export { rehypeCodeTabs } from "./code-tabs";
+export { rehypeDetailsAccordion } from "./details-accordion";
 export {
     rehypeHeadingSlugs,
     type RehypeHeadingSlugsOptions,

@@ -476,6 +476,29 @@ export const defaultDowngradeHandlers: MdxDowngradeRegistry = {
     mark: (node, ctx) => [
         { type: "strong", children: ctx.transformChildren(node.children) },
     ],
+
+    details: (node, ctx) => {
+        const summaries = ctx.findChildren(node, "summary");
+        const title = summaries[0]
+            ? ctx.text(summaries[0].children)
+            : "Details";
+        const body = (node.children ?? []).filter(
+            (child) =>
+                !(
+                    (child.type === "mdxJsxFlowElement" ||
+                        child.type === "mdxJsxTextElement") &&
+                    child.name === "summary"
+                ),
+        );
+        return [
+            {
+                type: "heading",
+                depth: 3,
+                children: [{ type: "text", value: title }],
+            },
+            ...ctx.ensureFlow(ctx.transformChildren(body)),
+        ];
+    },
 };
 
 const defaultFallback: MdxDowngradeHandler = (node, ctx) => {

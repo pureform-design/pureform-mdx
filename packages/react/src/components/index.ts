@@ -3,6 +3,8 @@
 import type { BaseMdxComponentOptions } from "@pureform-mdx/core";
 import type { ComponentType } from "react";
 
+import { MdxAccordion, MdxAccordionItem } from "../docs/mdx-accordion";
+import { MdxTab, MdxTabs } from "../docs/mdx-tabs";
 import type { MDXComponents } from "../provider";
 import { createCodeComponents } from "./code";
 import { createHeadingComponents } from "./headings";
@@ -48,6 +50,10 @@ export function createMdxComponents(
             copyButton: options.copyButton,
         }),
         ...createMediaComponents(),
+        MdxTabs,
+        MdxTab,
+        MdxAccordion,
+        MdxAccordionItem,
         ...options.components,
     };
 }

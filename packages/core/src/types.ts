@@ -109,10 +109,11 @@ export interface TocEntry {
     readonly depth: number;
 }
 
-/** Parsed metadata from a fenced code block (e.g. ```ts title="app.ts" {1,3-5} showLineNumbers). */
+/** Parsed metadata from a fenced code block (e.g. ```ts title="app.ts" tab="Bun" {1,3-5} showLineNumbers). */
 export interface CodeBlockMeta {
     readonly language?: string | undefined;
     readonly title?: string | undefined;
+    readonly tab?: string | undefined;
     readonly highlightLines?: readonly number[] | undefined;
     readonly showLineNumbers?: boolean | undefined;
 }

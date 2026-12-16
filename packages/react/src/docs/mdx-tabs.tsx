@@ -3,6 +3,8 @@
 import { Tabs } from "@pureform/react/tabs";
 import type { ReactNode } from "react";
 
+import { useMdxTokens } from "../tokens";
+
 export type MdxTabItem =
     | string
     | {
@@ -16,6 +18,8 @@ export interface MdxTabsProps {
     readonly items: readonly MdxTabItem[];
     /** Initially selected tab value. Defaults to the first item's value. */
     readonly defaultValue?: string | undefined;
+    /** Size tabs to their content (with Material's 90px min-width) instead of stretching full width. Defaults to `true`. */
+    readonly scrollable?: boolean | undefined;
     readonly "aria-label"?: string | undefined;
     readonly children?: ReactNode;
 }
@@ -37,21 +41,32 @@ function normalizeItem(item: MdxTabItem) {
 export function MdxTabs({
     items,
     defaultValue,
+    scrollable = true,
     "aria-label": ariaLabel = "Tabs",
     children,
 }: MdxTabsProps): ReactNode {
+    const tokens = useMdxTokens();
     const normalized = items.map(normalizeItem);
     const initial = defaultValue ?? normalized[0]?.value;
 
     return (
         <div data-pf-mdx-tabs="" style={{ margin: "1.25rem 0" }}>
-            <Tabs.Root defaultValue={initial}>
-                <Tabs.List aria-label={ariaLabel}>
+            <Tabs.Root defaultValue={initial} scrollable={scrollable}>
+                <Tabs.List
+                    aria-label={ariaLabel}
+                    style={{
+                        width: "100%",
+                        justifyContent: "flex-start",
+                        paddingInlineStart: 0,
+                        borderBottom: `1px solid ${tokens.outlineVariant}`,
+                    }}
+                >
                     {normalized.map((item) => (
                         <Tabs.Tab
                             key={item.value}
                             value={item.value}
                             disabled={item.disabled}
+                            style={{ minWidth: 0, boxShadow: "none" }}
                         >
                             <Tabs.Label>{item.label}</Tabs.Label>
                             <Tabs.Indicator />

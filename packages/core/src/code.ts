@@ -3,6 +3,7 @@ import type { CodeBlockMeta } from "./types";
 const LANGUAGE_CLASS_RE = /(?:^|\s)(?:language|lang)-([^\s]+)/;
 const TITLE_META_RE =
     /(?:^|\s)(?:title|filename)=("([^"]+)"|'([^']+)'|([^\s]+))/;
+const TAB_META_RE = /(?:^|\s)tab=("([^"]+)"|'([^']+)'|([^\s]+))/;
 const HIGHLIGHT_META_RE = /\{([0-9,\-\s]+)\}/;
 const LINE_NUMBERS_RE = /(?:^|\s)showLineNumbers(?:\s|$)/;
 
@@ -64,6 +65,8 @@ export function parseCodeMeta(
     }
     const titleMatch = TITLE_META_RE.exec(meta);
     const title = titleMatch?.[2] ?? titleMatch?.[3] ?? titleMatch?.[4];
+    const tabMatch = TAB_META_RE.exec(meta);
+    const tab = tabMatch?.[2] ?? tabMatch?.[3] ?? tabMatch?.[4];
     const highlightMatch = HIGHLIGHT_META_RE.exec(meta);
     const highlightLines = highlightMatch?.[1]
         ? parseLineRange(highlightMatch[1])
@@ -73,6 +76,7 @@ export function parseCodeMeta(
     return {
         ...(language ? { language } : {}),
         ...(title ? { title } : {}),
+        ...(tab ? { tab } : {}),
         ...(highlightLines && highlightLines.length > 0
             ? { highlightLines }
             : {}),

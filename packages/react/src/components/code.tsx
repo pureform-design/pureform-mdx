@@ -154,11 +154,20 @@ export function createCodeComponents(
                             {title ?? language ?? ""}
                         </Text>
                         {showCopyButton ? (
-                            <CopyButton
-                                value={codeValue}
-                                size="xsmall"
-                                variant="standard"
-                            />
+                            <div
+                                style={{
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    flexShrink: 0,
+                                }}
+                            >
+                                <CopyButton
+                                    value={codeValue}
+                                    size="xsmall"
+                                    variant="standard"
+                                    style={{ root: { padding: 0 } }}
+                                />
+                            </div>
                         ) : null}
                     </div>
                 ) : null}

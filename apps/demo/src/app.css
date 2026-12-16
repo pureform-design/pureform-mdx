@@ -112,6 +112,17 @@ body {
     text-decoration: underline;
 }
 
+/* Keep prose paragraphs inside callouts compact and aligned with callout body scale */
+[data-pf-mdx-callout] p {
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+}
+
+[data-pf-mdx-callout] p:last-child {
+    margin-bottom: 0;
+}
+
 /* Shiki dual light/dark theme integration with pureform's .light / .dark classes */
 .shiki,
 .shiki span {
