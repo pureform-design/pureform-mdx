@@ -14,7 +14,7 @@
     },
     "scripts": {
         "build": "omni run build",
-        "build:packages": "bun scripts/build-packages.ts",
+        "build:packages": "bun tooling/build-packages.ts",
         "test": "omni run test",
         "lint": "omni run check:lint",
         "format": "oxfmt --write .",
