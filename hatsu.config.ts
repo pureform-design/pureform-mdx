@@ -102,7 +102,7 @@ export default defineConfig(githubActions(), {
     },
     publish: {
         enabled: true,
-        verify: [["omni", "run", "build"]],
+        verify: [["bun", "run", "build:packages"]],
         publishers: [
             {
                 id: "npm",
