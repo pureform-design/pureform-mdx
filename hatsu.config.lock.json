@@ -2,7 +2,7 @@
     "schemaVersion": 1,
     "source": "hatsu.config.ts",
     "env": {},
-    "configHash": "sha256-fc929555f203283b86a7e7cfc1dd7ff8e721875f209565fb73f7e1cb82a8841d",
+    "configHash": "sha256-5a6d54f0b31d0b9aa49434edf9e88728ef83651d4fd30c1cfbcd3c86edf8d1d2",
     "config": {
         "schemaVersion": 1,
         "repository": {
@@ -122,7 +122,7 @@
         },
         "publish": {
             "enabled": true,
-            "verify": [["omni", "run", "build"]],
+            "verify": [["bun", "run", "build:packages"]],
             "publishers": [
                 {
                     "id": "npm",
