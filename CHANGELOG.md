@@ -1,3 +1,9 @@
+## [v0.1.0-rc.5] - 2026-12-22
+
+#### Features
+- (**core**) enhance toMdHref and support custom link rewriter - (95c5232) - Clarence Manuel
+- update @pureform/* dependencies to 0.1.0-rc.6 - (e818020) - Clarence Manuel
+
 ## [v0.1.0-rc.4] - 2026-12-20
 
 #### Features
