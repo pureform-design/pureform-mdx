@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import * as core from "./index";
 import {
     createHeadingSlugger,
     extractLanguageFromClassName,
@@ -94,5 +95,20 @@ describe("pureform token helpers", () => {
         );
         expect(tokens.radiusMedium).toContain("--pf-radii-medium");
         expect(tokens.fontMono).toContain("--pf-fonts-mono");
+    });
+});
+
+describe("root entrypoint browser safety", () => {
+    it("does not re-export compile-time markdown or rehype runtime modules", () => {
+        const runtimeExports = Object.keys(core);
+
+        expect(runtimeExports).not.toContain("mdxToMarkdown");
+        expect(runtimeExports).not.toContain("remarkDowngradeMdx");
+        expect(runtimeExports).not.toContain("defaultDowngradeHandlers");
+        expect(runtimeExports).not.toContain("toMdHref");
+        expect(
+            runtimeExports.filter((name) => name.startsWith("rehype")),
+        ).toEqual([]);
+        expect(runtimeExports).not.toContain("normalizeRelativeMdxHref");
     });
 });

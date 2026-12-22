@@ -2,9 +2,12 @@ import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 
 import mdx, { type Options as MdxRollupOptions } from "@mdx-js/rollup";
+import { parseCodeMeta } from "@pureform-mdx/core";
 import {
     mdxToMarkdown,
-    parseCodeMeta,
+    type MdxDowngradeOptions,
+} from "@pureform-mdx/core/markdown";
+import {
     rehypeAlerts,
     rehypeCodeMeta,
     rehypeCodeTabs,
@@ -13,11 +16,10 @@ import {
     rehypeMdxToc,
     rehypeRelativeLinks,
     rehypeSolidClassName,
-    type MdxDowngradeOptions,
     type RehypeHeadingSlugsOptions,
     type RehypeMdxTocOptions,
     type RehypeRelativeLinksOptions,
-} from "@pureform-mdx/core";
+} from "@pureform-mdx/core/rehype";
 import type { Element, Root } from "hast";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkGfm from "remark-gfm";

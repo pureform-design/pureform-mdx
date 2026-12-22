@@ -4,33 +4,20 @@ export {
     parseLineRange,
 } from "./code";
 export { createHeadingSlugger, isExternalHref, slugifyHeading } from "./links";
-export {
-    defaultDowngradeHandlers,
-    mdxToMarkdown,
-    remarkDowngradeMdx,
-    toMdHref,
-    type JsxAttr,
-    type MdastNode,
-    type MdxDowngradeContext,
-    type MdxDowngradeHandler,
-    type MdxDowngradeOptions,
-    type MdxDowngradeRegistry,
-    type MdxHrefRewriter,
-    type MdxToMarkdownResult,
+export type {
+    JsxAttr,
+    MdastNode,
+    MdxDowngradeContext,
+    MdxDowngradeHandler,
+    MdxDowngradeOptions,
+    MdxDowngradeRegistry,
+    MdxHrefRewriter,
+    MdxToMarkdownResult,
 } from "./markdown";
-export {
-    normalizeRelativeMdxHref,
-    rehypeAlerts,
-    rehypeCodeMeta,
-    rehypeCodeTabs,
-    rehypeDetailsAccordion,
-    rehypeHeadingSlugs,
-    rehypeMdxToc,
-    rehypeRelativeLinks,
-    rehypeSolidClassName,
-    type RehypeHeadingSlugsOptions,
-    type RehypeMdxTocOptions,
-    type RehypeRelativeLinksOptions,
+export type {
+    RehypeHeadingSlugsOptions,
+    RehypeMdxTocOptions,
+    RehypeRelativeLinksOptions,
 } from "./rehype";
 export { mdxTokenVar, resolveMdxTokens, type MdxTokens } from "./tokens";
 export {
