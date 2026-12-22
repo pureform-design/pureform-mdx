@@ -1,3 +1,8 @@
+## [v0.1.0-rc.7] - 2026-12-22
+
+#### Bug Fixes
+- (**core**) keep compile-time markdown and rehype exports off root entrypoint (#22) - (8e57f97) - Clarence Delmacio Manuel
+
 ## [v0.1.0-rc.6] - 2026-12-22
 
 #### Features

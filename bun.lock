@@ -49,7 +49,7 @@
     },
     "packages/core": {
       "name": "@pureform-mdx/core",
-      "version": "0.1.0-rc.6",
+      "version": "0.1.0-rc.7",
       "dependencies": {
         "@types/hast": "catalog:",
         "remark-frontmatter": "catalog:",
@@ -93,7 +93,7 @@
     },
     "packages/react": {
       "name": "@pureform-mdx/react",
-      "version": "0.1.0-rc.6",
+      "version": "0.1.0-rc.7",
       "dependencies": {
         "@pureform-mdx/core": "workspace:^",
       },
@@ -128,7 +128,7 @@
     },
     "packages/solid": {
       "name": "@pureform-mdx/solid",
-      "version": "0.1.0-rc.6",
+      "version": "0.1.0-rc.7",
       "dependencies": {
         "@pureform-mdx/core": "workspace:^",
       },
@@ -174,7 +174,7 @@
     },
     "packages/vite": {
       "name": "@pureform-mdx/vite",
-      "version": "0.1.0-rc.6",
+      "version": "0.1.0-rc.7",
       "dependencies": {
         "@mdx-js/rollup": "catalog:",
         "@pureform-mdx/core": "workspace:^",
