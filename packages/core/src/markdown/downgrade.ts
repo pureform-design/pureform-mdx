@@ -63,13 +63,23 @@ export type MdxDowngradeRegistry = Readonly<
     Record<string, MdxDowngradeHandler>
 >;
 
+/** Custom link rewriter for plain-Markdown output. Receives `defaultRewrite` (`toMdHref`) for optional delegation. */
+export type MdxHrefRewriter = (
+    href: string,
+    defaultRewrite: (href: string) => string,
+) => string;
+
 export interface MdxDowngradeOptions {
     /** Custom or override JSX component downgrade handlers merged on top of `defaultDowngradeHandlers`. */
     readonly handlers?: MdxDowngradeRegistry | undefined;
     /** Fallback handler for unregistered JSX elements. Defaults to unwrapping children. */
     readonly fallback?: MdxDowngradeHandler | undefined;
-    /** Rewrite relative `.mdx` links to `.md` for plain Markdown consumers. Defaults to `true`. */
-    readonly rewriteLinksToMd?: boolean | undefined;
+    /**
+     * Rewrite internal/relative doc links (`.mdx` and extensionless routes) to `.md`
+     * for plain Markdown consumers. Pass `false` to disable, or a custom
+     * `MdxHrefRewriter` function `(href, defaultRewrite) => string`. Defaults to `true`.
+     */
+    readonly rewriteLinksToMd?: boolean | MdxHrefRewriter | undefined;
     /** Keep YAML frontmatter at the top of the emitted Markdown. Defaults to `false`. */
     readonly keepFrontmatter?: boolean | undefined;
 }
@@ -170,15 +180,53 @@ function getItemsAttr(node: MdastNode): string[] {
     return [];
 }
 
-function toMdHref(href: string): string {
+const SCHEME_OR_PROTOCOL_RE = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
+const FILE_EXT_RE = /[^.]\.[a-z][a-z0-9]*$/i;
+
+/**
+ * Rewrites an internal/relative documentation `href` to a `.md` path while
+ * preserving query strings and hash fragments.
+ *
+ * - Leaves empty strings, `#anchor`-only / `?query`-only links, external/scheme
+ *   URLs (`https:`, `mailto:`, `tel:`, `//`, etc.), root `/`, bare `.`/`..`,
+ *   and non-Markdown file extensions (`.png`, `.json`, `.txt`, etc.) untouched.
+ * - Rewrites `.mdx` → `.md` and leaves existing `.md` links untouched.
+ * - Appends `.md` to extensionless internal/relative routes (stripping
+ *   trailing slashes on non-root paths).
+ */
+export function toMdHref(href: string): string {
+    if (!href || href.startsWith("#") || SCHEME_OR_PROTOCOL_RE.test(href)) {
+        return href;
+    }
+
+    const suffixIdx = href.search(/[?#]/);
+    const pathname = suffixIdx === -1 ? href : href.slice(0, suffixIdx);
+    const suffix = suffixIdx === -1 ? "" : href.slice(suffixIdx);
+    if (!pathname) return href;
+
+    if (/\.mdx$/i.test(pathname)) {
+        return `${pathname.slice(0, -4)}.md${suffix}`;
+    }
+    if (/\.md$/i.test(pathname)) {
+        return href;
+    }
+
+    const trimmed = pathname.replace(/\/+$/, "");
+    if (!trimmed || trimmed === "." || trimmed === "..") {
+        return href;
+    }
+
+    const lastSegment = trimmed.slice(trimmed.lastIndexOf("/") + 1);
     if (
-        !href ||
-        href.startsWith("#") ||
-        /^(?:https?:|mailto:|tel:|\/\/)/i.test(href)
+        !lastSegment ||
+        lastSegment === "." ||
+        lastSegment === ".." ||
+        FILE_EXT_RE.test(lastSegment)
     ) {
         return href;
     }
-    return href.replace(/\.mdx(?=($|[?#]))/i, ".md");
+
+    return `${trimmed}.md${suffix}`;
 }
 
 function isFlowNode(node: MdastNode): boolean {
@@ -522,6 +570,13 @@ export function remarkDowngradeMdx(
         : defaultDowngradeHandlers;
     const fallback = options.fallback ?? defaultFallback;
 
+    const rewriteHref: (href: string) => string =
+        typeof rewriteLinksToMd === "function"
+            ? (href) => rewriteLinksToMd(href, toMdHref)
+            : rewriteLinksToMd
+              ? toMdHref
+              : (href) => href;
+
     const ctx: MdxDowngradeContext = {
         transformChildren: (children) => {
             if (!children) return [];
@@ -538,14 +593,14 @@ export function remarkDowngradeMdx(
         findChildren: (node, tagName) =>
             findJsxDescendants(node.children, tagName),
         text: extractInlineText,
-        rewriteHref: (href) => (rewriteLinksToMd ? toMdHref(href) : href),
+        rewriteHref,
     };
 
     function transformNode(node: MdastNode): MdastNode[] {
         if (node.type === "mdxjsEsm") return [];
         if (node.type === "yaml" && !keepFrontmatter) return [];
 
-        if (node.type === "link" && rewriteLinksToMd && node.url) {
+        if (node.type === "link" && node.url) {
             return [
                 {
                     ...node,

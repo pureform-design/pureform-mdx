@@ -8,12 +8,14 @@ export {
     defaultDowngradeHandlers,
     mdxToMarkdown,
     remarkDowngradeMdx,
+    toMdHref,
     type JsxAttr,
     type MdastNode,
     type MdxDowngradeContext,
     type MdxDowngradeHandler,
     type MdxDowngradeOptions,
     type MdxDowngradeRegistry,
+    type MdxHrefRewriter,
     type MdxToMarkdownResult,
 } from "./markdown";
 export {

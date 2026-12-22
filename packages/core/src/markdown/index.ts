@@ -9,23 +9,27 @@ import { parse as parseYaml } from "yaml";
 import {
     defaultDowngradeHandlers,
     remarkDowngradeMdx,
+    toMdHref,
     type JsxAttr,
     type MdastNode,
     type MdxDowngradeContext,
     type MdxDowngradeHandler,
     type MdxDowngradeOptions,
     type MdxDowngradeRegistry,
+    type MdxHrefRewriter,
 } from "./downgrade";
 
 export {
     defaultDowngradeHandlers,
     remarkDowngradeMdx,
+    toMdHref,
     type JsxAttr,
     type MdastNode,
     type MdxDowngradeContext,
     type MdxDowngradeHandler,
     type MdxDowngradeOptions,
     type MdxDowngradeRegistry,
+    type MdxHrefRewriter,
 };
 
 export interface MdxToMarkdownResult {
