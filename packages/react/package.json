@@ -63,9 +63,9 @@
         "vitest": "catalog:"
     },
     "peerDependencies": {
-        "@pureform/react": "^0.1.0-rc.1",
-        "@pureform/styling": "^0.1.0-rc.1",
-        "@pureform/styling-web": "^0.1.0-rc.1",
+        "@pureform/react": "catalog:",
+        "@pureform/styling": "catalog:",
+        "@pureform/styling-web": "catalog:",
         "react": "^19.0.0",
         "react-dom": "^19.0.0"
     }
