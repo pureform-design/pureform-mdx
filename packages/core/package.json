@@ -62,6 +62,6 @@
         "vitest": "catalog:"
     },
     "peerDependencies": {
-        "@pureform/styling-web": "^0.1.0-rc.1"
+        "@pureform/styling-web": "catalog:"
     }
 }
