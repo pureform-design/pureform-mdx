@@ -1,3 +1,8 @@
+## [v0.1.0-rc.8] - 2026-12-23
+
+#### Features
+- update @pureform/* dependencies to 0.1.0-rc.8 (#24) - (529f58c) - Clarence Delmacio Manuel
+
 ## [v0.1.0-rc.7] - 2026-12-22
 
 #### Bug Fixes

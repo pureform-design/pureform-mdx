@@ -1,6 +1,6 @@
 {
     "name": "@pureform-mdx/core",
-    "version": "0.1.0-rc.7",
+    "version": "0.1.0-rc.8",
     "description": "Framework-agnostic MDX helpers, pureform token utilities, and rehype plugins",
     "homepage": "https://github.com/pureform-design/pureform-mdx#readme",
     "bugs": {
