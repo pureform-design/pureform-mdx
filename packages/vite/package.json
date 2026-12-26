@@ -1,6 +1,6 @@
 {
     "name": "@pureform-mdx/vite",
-    "version": "0.1.0-rc.8",
+    "version": "0.1.0-rc.9",
     "description": "Vite and @mdx-js/rollup preset for pureform MDX sites",
     "homepage": "https://github.com/pureform-design/pureform-mdx#readme",
     "bugs": {
