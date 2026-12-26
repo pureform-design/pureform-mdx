@@ -48,8 +48,8 @@
         "vitest": "catalog:"
     },
     "peerDependencies": {
-        "@shikijs/rehype": ">=3.0.0",
-        "vite": ">=6.0.0"
+        "@shikijs/rehype": "catalog:peers",
+        "vite": "catalog:peers"
     },
     "peerDependenciesMeta": {
         "@shikijs/rehype": {
