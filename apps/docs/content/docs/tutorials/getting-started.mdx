@@ -1,0 +1,165 @@
+---
+title: Getting started with Pureform MDX
+description: Install Pureform MDX, register the Vite preset, and render your first MDX page with frontmatter and a table of contents in Solid 2 or React 19.
+---
+
+By the end of this tutorial, you will have a working `.mdx` page rendered inside your Vite + Pureform application, displaying its YAML `frontmatter` title, compile-time `toc`, and Pureform-styled Markdown elements.
+
+## Prerequisites
+
+- A Vite application already configured with **Pureform** (`@pureform/solid-web` for Solid 2, or `@pureform/react-web` for React 19) and a generated `.pureform` registry.
+- Node.js 22+ or Bun 1.2+.
+
+## 1. Install packages
+
+Install `@pureform-mdx/vite` alongside the web binding for your framework:
+
+```sh tab="Solid 2"
+bun add @pureform-mdx/solid-web
+bun add -d @pureform-mdx/vite
+```
+
+```sh tab="React 19"
+bun add @pureform-mdx/react-web
+bun add -d @pureform-mdx/vite
+```
+
+**Expected result:** Your `package.json` lists `@pureform-mdx/solid-web` (or `@pureform-mdx/react-web`) under `dependencies` and `@pureform-mdx/vite` under `devDependencies`.
+
+## 2. Configure Vite
+
+Register `pureformMdx()` **before** your framework's JSX plugin in `vite.config.ts`. By default, `framework` is `"auto"` and detects Solid or React from your Vite plugins and `package.json`.
+
+```ts tab="Solid 2"
+import { pureformMdx } from "@pureform-mdx/vite";
+import solid from "@solidjs/vite-plugin";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+    plugins: [
+        pureformMdx(),
+        solid({ extensions: [[".mdx", { typescript: false }]] }),
+    ],
+});
+```
+
+```ts tab="React 19"
+import { pureformMdx } from "@pureform-mdx/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+    plugins: [pureformMdx(), react()],
+});
+```
+
+**Expected result:** Vite compiles `.mdx` files into JSX before passing them to Solid or React.
+
+## 3. Add TypeScript declarations
+
+Add the ambient `.mdx` module types to `src/vite-env.d.ts` (or any `.d.ts` file included by your `tsconfig.json`):
+
+```ts tab="Solid 2"
+/// <reference types="@pureform-mdx/solid-web/mdx" />
+```
+
+```ts tab="React 19"
+/// <reference types="@pureform-mdx/react-web/mdx" />
+```
+
+**Expected result:** TypeScript recognizes `.mdx` default component exports, `frontmatter`, `toc`, and `.mdx?md` raw Markdown imports without errors.
+
+## 4. Create your first MDX file
+
+Create `src/content/hello.mdx` with YAML frontmatter, a heading, a GFM alert, and a code fence:
+
+````mdx title="src/content/hello.mdx"
+---
+title: Hello Pureform MDX
+description: My first MDX page.
+---
+
+## Why Pureform MDX
+
+Every Markdown element inherits your host `<PureformProvider>` theme tokens automatically.
+
+> [!TIP]
+> GitHub-style alerts upgrade to Pureform `<Callout>` components at compile time.
+
+```ts title="greet.ts"
+export function greet(name: string) {
+    return `Hello, ${name}!`;
+}
+```
+````
+
+## 5. Render the page
+
+Wrap your tree in `<PureformProvider>` and `<MDXProvider>` with the component map from `createMdxComponents()`. Import the default component along with the compile-time `frontmatter` and `toc` exports:
+
+```tsx tab="Solid 2"
+import {
+    MDXProvider,
+    createMdxComponents,
+    docsComponents,
+} from "@pureform-mdx/solid-web";
+import { PureformProvider } from "@pureform/solid-web";
+
+import { registry } from "./.pureform";
+import HelloPage, { frontmatter, toc } from "./content/hello.mdx";
+
+const components = createMdxComponents({
+    components: docsComponents,
+});
+
+export function DocsPage() {
+    return (
+        <PureformProvider registry={registry}>
+            <MDXProvider components={components}>
+                <h1>{String(frontmatter.title)}</h1>
+                <p>Headings found: {toc.length}</p>
+                <HelloPage />
+            </MDXProvider>
+        </PureformProvider>
+    );
+}
+```
+
+```tsx tab="React 19"
+import {
+    MDXProvider,
+    createMdxComponents,
+    docsComponents,
+} from "@pureform-mdx/react-web";
+import { PureformProvider } from "@pureform/react-web";
+
+import { registry } from "./.pureform";
+import HelloPage, { frontmatter, toc } from "./content/hello.mdx";
+
+const components = createMdxComponents({
+    components: docsComponents,
+});
+
+export function DocsPage() {
+    return (
+        <PureformProvider registry={registry}>
+            <MDXProvider components={components}>
+                <h1>{String(frontmatter.title)}</h1>
+                <p>Headings found: {toc.length}</p>
+                <HelloPage />
+            </MDXProvider>
+        </PureformProvider>
+    );
+}
+```
+
+Start your Vite dev server (`bun run dev`) and open the route.
+
+**Expected result:** You see the page title (`Hello Pureform MDX`), `Headings found: 1`, a Pureform-styled `h2` with an anchor link, a themed tip callout, and a `greet.ts` code block with a working copy button.
+
+## Next steps
+
+- [Configure the Vite plugin and syntax highlighting](/docs/how-to/configure-vite-plugin)
+- [Use docs UI components and pure-GFM upgrades](/docs/how-to/use-docs-components)
+- [Customize element mappings and SPA links](/docs/how-to/customize-elements-and-links)
+- [Architecture and host consumption](/docs/explanation/architecture)

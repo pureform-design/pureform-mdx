@@ -1,0 +1,83 @@
+---
+title: Configure the Vite plugin and syntax highlighting
+description: Enable Shiki dual-theme highlighting, customize frontmatter exports, toggle built-in rehype transforms, or build custom Rollup options.
+---
+
+This guide covers common `@pureform-mdx/vite` configuration tasks. For the complete option table, see the [Vite plugin reference](/docs/reference/vite-plugin).
+
+## Enable dual-theme Shiki highlighting
+
+1. Install `@shikijs/rehype` as a dev dependency:
+
+```sh
+bun add -d @shikijs/rehype
+```
+
+2. Enable `syntaxHighlighting` in `vite.config.ts`:
+
+```ts
+import { pureformMdx } from "@pureform-mdx/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+    plugins: [
+        pureformMdx({
+            syntaxHighlighting: {
+                themes: {
+                    light: "github-light",
+                    dark: "github-dark",
+                },
+            },
+        }),
+    ],
+});
+```
+
+Passing `syntaxHighlighting: true` uses `github-light` and `github-dark` by default.
+
+> [!WARNING]
+> If Vite throws a module resolution error for `@shikijs/rehype`, confirm it is installed in your project's `devDependencies` — it is an optional peer dependency of `@pureform-mdx/vite`.
+
+## Rename or disable YAML frontmatter exports
+
+YAML frontmatter is exported as `export const frontmatter = ...` by default. Pass `{ name }` to rename it or `false` to skip frontmatter parsing:
+
+```ts
+pureformMdx({
+    frontmatter: { name: "meta" },
+});
+```
+
+## Disable or tune built-in compile-time transforms
+
+Every pure-GFM upgrade and metadata plugin is enabled by default. Disable any transform with `false`, or pass its options object:
+
+```ts
+pureformMdx({
+    alerts: false,
+    toc: { exportName: "headings" },
+    relativeLinks: { stripIndex: true },
+    remarkPlugins: [/* custom remark plugins */],
+    rehypePlugins: [/* custom rehype plugins */],
+});
+```
+
+Verify your changes by running `vite build` — Solid projects must keep `pureformMdx()` ordered **before** `solid({ extensions: [[".mdx", { typescript: false }]] })`, otherwise `.mdx` files will not be transformed before JSX compilation.
+
+## Build `@mdx-js/rollup` options manually
+
+If you compose `@mdx-js/rollup` yourself (for example inside a custom framework plugin), call `createMdxRollupOptions()` directly:
+
+```ts
+import mdx from "@mdx-js/rollup";
+import { createMdxRollupOptions } from "@pureform-mdx/vite";
+
+const mdxPlugin = mdx(
+    createMdxRollupOptions({
+        framework: "solid",
+        syntaxHighlighting: true,
+    }),
+);
+```
+
+See the [Vite plugin reference](/docs/reference/vite-plugin) for `createMdxRollupOptions()` and `detectFramework()` signatures.

@@ -1,0 +1,136 @@
+---
+title: Customize element mappings and SPA links
+description: Wire a router linkComponent, tune heading styles and table striping, override built-in elements, and resolve host tokens with useMdxTokens.
+---
+
+`createMdxComponents()` builds the complete Markdown/GFM element map for `@pureform-mdx/solid-web` and `@pureform-mdx/react-web`. For all options and defaults, see the [Components reference](/docs/reference/components).
+
+## Wire an SPA router `linkComponent`
+
+Pass `linkComponent` so internal Markdown links use client-side navigation while external links automatically receive `target="_blank"` and `rel="noopener noreferrer"`:
+
+```tsx tab="Solid 2"
+import {
+    createMdxComponents,
+    docsComponents,
+    type LinkComponentProps,
+} from "@pureform-mdx/solid-web";
+import { Link } from "@tanstack/solid-router";
+
+function RouterLink(props: LinkComponentProps) {
+    return (
+        <Link to={props.href} class={props.class} style={props.style}>
+            {props.children}
+        </Link>
+    );
+}
+
+export const components = createMdxComponents({
+    linkComponent: RouterLink,
+    components: docsComponents,
+});
+```
+
+```tsx tab="React 19"
+import {
+    createMdxComponents,
+    docsComponents,
+    type LinkComponentProps,
+} from "@pureform-mdx/react-web";
+import { Link } from "@tanstack/react-router";
+
+function RouterLink({ href, className, style, children }: LinkComponentProps) {
+    return (
+        <Link to={href} className={className} style={style}>
+            {children}
+        </Link>
+    );
+}
+
+export const components = createMdxComponents({
+    linkComponent: RouterLink,
+    components: docsComponents,
+});
+```
+
+**Verify:** Clicking an internal Markdown link updates the route without a full page reload, while clicking an `https://` link opens in a new tab.
+
+## Override typography, anchors, tables, and code copy buttons
+
+Pass any `BaseMdxComponentOptions` fields to `createMdxComponents()`:
+
+```ts
+const components = createMdxComponents({
+    headings: {
+        h1: "headlineLarge",
+        h2: "headlineSmall",
+    },
+    paragraphTextStyle: "bodyMedium",
+    headingAnchors: true,
+    copyButton: true,
+    externalLinksNewTab: true,
+    stripedTables: true,
+    interactiveTaskLists: false,
+});
+```
+
+## Override specific HTML elements
+
+Pass `components` to replace any built-in HTML element or add custom MDX components on top of the Pureform defaults:
+
+```tsx
+const components = createMdxComponents({
+    components: {
+        ...docsComponents,
+        blockquote: (props) => <aside {...props} />,
+    },
+});
+```
+
+## Resolve host CSS tokens in custom components
+
+Use `useMdxTokens()` inside any custom MDX component to read CSS custom property references (`var(--<tokenPrefix>-...)`) resolved from the active `<PureformProvider>` registry:
+
+```tsx tab="Solid 2"
+import { useMdxTokens } from "@pureform-mdx/solid-web";
+import type { JSX } from "@solidjs/web";
+
+export function HighlightBox(props: { children?: JSX.Element }) {
+    const tokens = useMdxTokens();
+    return (
+        <div
+            style={{
+                "background-color": tokens().surfaceContainerLow,
+                border: `1px solid ${tokens().outlineVariant}`,
+                "border-radius": tokens().radiusMedium,
+                padding: "1rem",
+            }}
+        >
+            {props.children}
+        </div>
+    );
+}
+```
+
+```tsx tab="React 19"
+import { useMdxTokens } from "@pureform-mdx/react-web";
+import type { ReactNode } from "react";
+
+export function HighlightBox({ children }: { children?: ReactNode }) {
+    const tokens = useMdxTokens();
+    return (
+        <div
+            style={{
+                backgroundColor: tokens.surfaceContainerLow,
+                border: `1px solid ${tokens.outlineVariant}`,
+                borderRadius: tokens.radiusMedium,
+                padding: "1rem",
+            }}
+        >
+            {children}
+        </div>
+    );
+}
+```
+
+Note that `useMdxTokens()` returns a reactive `Accessor<MdxTokens>` in Solid 2 (`tokens()`) and an `MdxTokens` object in React 19 (`tokens`).

@@ -6,14 +6,14 @@
 
 Run checks from the repository root. `omni` caches task outputs and executes workspace dependencies in topological order.
 
-| Command                                                       | Area                                                                                             | Slow | CI-only |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---- | ------- |
-| `omni run build`                                              | Build all packages (`core`, `vite`, `solid`, `react`) and `apps/demo` with Vite + `unplugin-dts` | No   | No      |
-| `omni run test`                                               | Run Vitest unit/component suites + TypeScript typecheck across all packages                      | No   | No      |
-| `omni run test -p <package>`                                  | Scoped tests for one workspace package (e.g. `@pureform-mdx/core`, `@pureform-mdx/vite`)         | No   | No      |
-| `omni run check:lint` / `bun x oxlint packages apps/demo/src` | Type-aware Oxlint (`typeAware: true`, `typeCheck: true`)                                         | No   | No      |
-| `bun run format:check`                                        | Verify Oxfmt formatting (`bun run format` to apply)                                              | No   | No      |
-| `node "$(realpath node_modules/.bin/hatsu)" config check`     | Verify `hatsu.config.lock.json` and `cliff.toml` match `hatsu.config.ts`                         | No   | No      |
+| Command                                                       | Area                                                                                                                 | Slow | CI-only |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---- | ------- |
+| `omni run build`                                              | Build all packages (`core`, `vite`, `solid`, `react`) and apps (`apps/demo`, `apps/docs`) with Vite + `unplugin-dts` | No   | No      |
+| `omni run test`                                               | Run Vitest unit/component suites + TypeScript typecheck across all packages                                          | No   | No      |
+| `omni run test -p <package>`                                  | Scoped tests for one workspace package (e.g. `@pureform-mdx/core`, `@pureform-mdx/vite`)                             | No   | No      |
+| `omni run check:lint` / `bun x oxlint packages apps/demo/src` | Type-aware Oxlint (`typeAware: true`, `typeCheck: true`)                                                             | No   | No      |
+| `bun run format:check`                                        | Verify Oxfmt formatting (`bun run format` to apply)                                                                  | No   | No      |
+| `node "$(realpath node_modules/.bin/hatsu)" config check`     | Verify `hatsu.config.lock.json` and `cliff.toml` match `hatsu.config.ts`                                             | No   | No      |
 
 ## Git workflow
 

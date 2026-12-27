@@ -1,0 +1,57 @@
+---
+title: Vite plugin reference
+description: Complete options and helper reference for @pureform-mdx/vite.
+---
+
+`@pureform-mdx/vite` exports the turnkey `pureformMdx()` Vite plugin preset along with `createMdxRollupOptions()` and `detectFramework()` for custom setups.
+
+## Functions
+
+### `pureformMdx(options?: PureformMdxOptions): PluginOption`
+
+Creates the Vite plugin array combining `@mdx-js/rollup`, `?md` raw Markdown downgrade loading, and optional build-time `.md` asset emission.
+
+### `createMdxRollupOptions(options?: PureformMdxOptions): MdxRollupOptions`
+
+Builds the resolved `@mdx-js/rollup` configuration (remark/rehype plugin lists, `providerImportSource`, and JSX runtime settings) without registering a Vite plugin.
+
+### `detectFramework(context?: DetectFrameworkContext): PureformMdxFramework`
+
+Resolves `"solid"` or `"react"` from registered Vite plugins (`context.plugins`) and the project's `package.json` (`context.root`).
+
+## `PureformMdxOptions`
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `framework` | `"auto" \| "solid" \| "react"` | `"auto"` | Target UI framework binding. `"auto"` detects Solid or React from registered Vite plugins and `package.json`. |
+| `providerImportSource` | `string` | Auto by framework | Override the MDX provider import source (`@pureform-mdx/solid-web/provider` or `@pureform-mdx/react-web/provider`). |
+| `gfm` | `boolean` | `true` | Enable GitHub Flavored Markdown via `remark-gfm`. |
+| `frontmatter` | `boolean \| { name?: string }` | `true` (`"frontmatter"`) | Parse YAML frontmatter and export it from `.mdx` modules. |
+| `headingSlugs` | `boolean \| RehypeHeadingSlugsOptions` | `true` | Generate unique heading `id` attributes (`rehypeHeadingSlugs`). |
+| `toc` | `boolean \| RehypeMdxTocOptions` | `true` | Export a compile-time Table of Contents (`export const toc = [...]`). |
+| `alerts` | `boolean` | `true` | Upgrade GitHub blockquote alerts (`> [!NOTE]`, etc.) into `<Callout>`. |
+| `codeTabs` | `boolean` | `true` | Group consecutive `tab="..."` fenced code blocks into `<MdxTabs>`. |
+| `detailsAccordion` | `boolean` | `true` | Upgrade `<details><summary>` blocks into `<MdxAccordion>`. |
+| `relativeLinks` | `boolean \| RehypeRelativeLinksOptions` | `true` | Strip `.md`/`.mdx` extensions from relative links (`./guide.mdx#top` -> `./guide#top`). |
+| `codeMeta` | `boolean` | `true` | Lift fenced code language, title, and raw code onto `<pre>` (`rehypeCodeMeta`). |
+| `syntaxHighlighting` | `boolean \| SyntaxHighlightingOptions` | `false` | Enable dual light/dark highlighting via `@shikijs/rehype` (optional peer dependency). |
+| `emitMarkdown` | `boolean \| EmitMarkdownOptions` | `false` | Emit downgraded `.md` files into the Vite build output and invoke `onPages`. |
+| `remarkPlugins` | `PluggableList` | `[]` | Extra remark plugins appended after the built-in ones. |
+| `rehypePlugins` | `PluggableList` | `[]` | Extra rehype plugins appended after the built-in ones. |
+| `mdxOptions` | `Omit<MdxRollupOptions, ...>` | `{}` | Additional `@mdx-js/rollup` compiler options. |
+
+## `SyntaxHighlightingOptions`
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `themes` | `{ light: string; dark: string }` | `{ light: "github-light", dark: "github-dark" }` | Shiki theme names for light and dark schemes. |
+| `rehypeShikiOptions` | `Record<string, unknown>` | `undefined` | Extra options forwarded directly to `@shikijs/rehype`. |
+
+## `EmitMarkdownOptions`
+
+Extends `MdxDowngradeOptions` (`handlers`, `fallback`, `rewriteLinksToMd`, `keepFrontmatter`) with:
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `slugFromId` | `(id: string) => string` | Basename without extension | Derives the emitted `.md` slug (without leading slash or `.md`) from the source `.mdx` file path. |
+| `onPages` | `(pages: readonly EmittedMarkdownPage[]) => void` | `undefined` | Hook invoked at bundle time with all downgraded pages (`slug`, `id`, `frontmatter`, `markdown`). |

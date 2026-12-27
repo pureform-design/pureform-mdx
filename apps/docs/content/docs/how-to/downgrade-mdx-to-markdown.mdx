@@ -1,0 +1,81 @@
+---
+title: Downgrade MDX to plain Markdown
+description: Import downgraded GFM Markdown with ?md queries, emit .md files during Vite builds, and register custom MDAST downgrade handlers.
+---
+
+Pureform MDX includes a progressive MDX-to-Markdown downgrade pipeline in `@pureform-mdx/core/markdown` so every `.mdx` page can also be served as clean, standard GFM Markdown for LLMs, feeds, or raw `.md` endpoints. For the complete API, see the [Core API reference](/docs/reference/core-api).
+
+## Import downgraded Markdown with `?md`
+
+Any `.mdx` module can be imported with the `?md` query suffix — no extra Vite configuration required:
+
+```ts
+import gettingStartedMd from "./content/getting-started.mdx?md";
+```
+
+**Verify:** `typeof gettingStartedMd === "string"` and contains standard GFM Markdown with JSX docs components downgraded to blockquotes, headings, and lists.
+
+## Emit `.md` files during `vite build`
+
+Enable `emitMarkdown` in `pureformMdx()` to write downgraded `.md` files into your Vite build output and optionally collect them via `onPages`:
+
+```ts
+import { pureformMdx } from "@pureform-mdx/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+    plugins: [
+        pureformMdx({
+            emitMarkdown: {
+                rewriteLinksToMd: true,
+                slugFromId: (id) =>
+                    id.replace(/^.*\/content\//, "").replace(/\.mdx?$/, ""),
+                onPages: (pages) => {
+                    // Feed downgraded pages into an llms.txt or search index
+                },
+            },
+        }),
+    ],
+});
+```
+
+Set `keepFrontmatter: true` inside `emitMarkdown` if you want the YAML frontmatter block preserved in the emitted `.md` files.
+
+## Convert programmatically and add custom handlers
+
+Call `mdxToMarkdown()` from `@pureform-mdx/core/markdown`. Each custom `MdxDowngradeHandler` receives `(node, ctx)` and returns an array of MDAST nodes (`MdastNode[]`):
+
+```ts
+import { mdxToMarkdown } from "@pureform-mdx/core/markdown";
+
+const result = mdxToMarkdown(source, {
+    rewriteLinksToMd: true,
+    handlers: {
+        MyCustomBanner: (node, ctx) => {
+            const title = ctx.getAttr(node, "title");
+            const inner = ctx.ensureFlow(ctx.transformChildren(node.children));
+            const prefix = title
+                ? [
+                      {
+                          type: "paragraph",
+                          children: [
+                              {
+                                  type: "strong",
+                                  children: [{ type: "text", value: title }],
+                              },
+                          ],
+                      },
+                  ]
+                : [];
+            return [
+                {
+                    type: "blockquote",
+                    children: [...prefix, ...inner],
+                },
+            ];
+        },
+    },
+});
+```
+
+Custom handlers merge over `defaultDowngradeHandlers`. Pass `fallback` to customize how unrecognized JSX elements are downgraded when no named handler matches.

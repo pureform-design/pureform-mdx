@@ -1,0 +1,104 @@
+---
+title: Use docs UI components and pure-GFM upgrades
+description: Author alerts, tabbed code fences, code metadata, accordions, callouts, steps, steppers, and doc cards in Pureform MDX.
+---
+
+Pureform MDX upgrades standard GitHub Flavored Markdown syntax into Pureform components at compile time, and provides explicit JSX components when you need richer layouts. For full prop tables, see the [Components reference](/docs/reference/components).
+
+## Author pure-GFM alerts
+
+Write GitHub-style blockquote alerts (`NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`). `rehypeAlerts` upgrades them to `<Callout>` automatically:
+
+```markdown
+> [!NOTE]
+> Useful context that readers should know.
+
+> [!WARNING]
+> Breaking change or critical caveat.
+```
+
+## Group code fences into tabs
+
+Place consecutive fenced code blocks with `tab="..."` metadata to group them into `<MdxTabs>` at compile time:
+
+````markdown
+```sh tab="Bun"
+bun add @pureform-mdx/solid-web
+```
+
+```sh tab="npm"
+npm install @pureform-mdx/solid-web
+```
+````
+
+> [!NOTE]
+> The blocks must be immediately adjacent in the Markdown AST with no paragraphs or headings between them.
+
+## Add titles, line highlights, and line numbers to code fences
+
+`rehypeCodeMeta` parses fence metadata strings and attaches them to `<pre>`:
+
+````markdown
+```ts title="vite.config.ts" {2,4-6} showLineNumbers
+import { pureformMdx } from "@pureform-mdx/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+    plugins: [pureformMdx()],
+});
+```
+````
+
+Supported metadata tokens: `title="..."` (or `filename="..."`), `{1,3-5}` line ranges, `showLineNumbers`, and `tab="..."`.
+
+## Upgrade `<details>` blocks into accordions
+
+Write standard HTML `<details><summary>...</summary>...</details>` elements. `rehypeDetailsAccordion` upgrades consecutive `<details>` blocks into `<MdxAccordion>` / `<MdxAccordionItem>`:
+
+```markdown
+<details>
+<summary>How does theming work?</summary>
+
+Components read CSS variables from the nearest `<PureformProvider>`.
+</details>
+```
+
+## Register explicit JSX docs components
+
+1. Merge `docsComponents` into `createMdxComponents()` once at your provider root so `.mdx` files can use every docs component without per-file imports:
+
+```ts
+import { createMdxComponents, docsComponents } from "@pureform-mdx/solid-web";
+
+export const components = createMdxComponents({
+    components: docsComponents,
+});
+```
+
+2. Use the components directly in any `.mdx` file:
+
+```mdx
+<Callout tone="tip" title="Custom title">
+    Explicit callout with a custom heading.
+</Callout>
+
+<Steps>
+    <Step title="Install">Run `bun add @pureform-mdx/solid-web`.</Step>
+    <Step title="Configure">Add `pureformMdx()` to `vite.config.ts`.</Step>
+</Steps>
+
+<CardGroup columns={2}>
+    <DocCard
+        title="Vite plugin reference"
+        description="All pureformMdx() options and helpers."
+        href="/docs/reference/vite-plugin"
+    />
+    <DocCard
+        title="Components reference"
+        description="Built-in element map and docs UI props."
+        href="/docs/reference/components"
+    />
+</CardGroup>
+```
+
+For interactive wizards where one step is active at a time, use `<MdxStepper>` and `<MdxStepperStep>`. See the [Components reference](/docs/reference/components) for all props and re-exported primitives (`Tabs`, `Accordion`, `Stepper`, `Badge`, `Chip`).

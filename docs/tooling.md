@@ -24,7 +24,7 @@
 - **Hatsu + `git-cliff`** (`hatsu.config.ts`, `hatsu.config.lock.json`, `cliff.toml`): Release orchestration and changelog generation.
     - Install commit hook: `bun run hooks:install`.
     - After editing `hatsu.config.ts`: run `HATSU="$(realpath node_modules/.bin/hatsu)" && node "$HATSU" config resolve && node "$HATSU" config sync && node "$HATSU" config check`.
-- **`@pureform/bundler/vite`** (`apps/demo/vite.config.ts`, `apps/demo/pureform.config.ts`): Generates `apps/demo/.pureform/` (CSS + style registry) automatically during `vite dev` / `vite build`. Output is git-ignored and must not be hand-edited.
+- **`@pureform/bundler/vite`** (`apps/demo/vite.config.ts`, `apps/demo/pureform.config.ts`, `apps/docs/vite.config.ts`, `apps/docs/pureform.config.ts`): Generates `.pureform/` (CSS + style registry; Panda adapter output in `apps/docs` paired with `styled-system/` via `panda codegen`) automatically during `vite dev` / `vite build`. Output is git-ignored and must not be hand-edited.
 
 ## Confirmed machine CLIs
 

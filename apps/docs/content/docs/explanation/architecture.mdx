@@ -1,0 +1,35 @@
+---
+title: Architecture and host consumption
+description: Why Pureform MDX consumes host Pureform peers, splits browser-safe helpers from AST pipelines, prioritizes pure-GFM authoring, and mirrors Solid 2 and React 19.
+---
+
+Pureform MDX is divided into six packages so build-time AST tooling, platform-agnostic context providers, and web UI bindings stay decoupled: `@pureform-mdx/core`, `@pureform-mdx/vite`, `@pureform-mdx/solid`, `@pureform-mdx/solid-web`, `@pureform-mdx/react`, and `@pureform-mdx/react-web`.
+
+## Why host peer consumption instead of bundled styles
+
+`@pureform-mdx/solid-web` and `@pureform-mdx/react-web` declare `@pureform/solid-web` / `@pureform/react-web`, `@pureform/styling`, and `@pureform/styling-web` as `peerDependencies` rather than shipping their own CSS stylesheet or bundled Pureform copy.
+
+At render time, every MDX element and docs component reads CSS custom property names from the host app's nearest `<PureformProvider>` via `resolveMdxTokens(registry.vars)` (`useMdxTokens()`). Because the token prefix is resolved dynamically, the same MDX package works whether the host app uses Pureform's Panda CSS, Tailwind CSS, or plain CSS adapter, and automatically inherits light/dark schemes, named themes, runtime overrides, `dir`, and motion preferences.
+
+**Trade-off:** Rendering MDX components outside a `<PureformProvider>` falls back to default Pureform variable names and loses host theme customization.
+
+## Why `@pureform-mdx/core` is split by subpath
+
+Unified, `remark-*`, and `unist-*` bring Node-oriented and heavy AST dependencies that browser bundles should never pay for. `@pureform-mdx/core` isolates all AST transforms behind `@pureform-mdx/core/rehype` and `@pureform-mdx/core/markdown`, while keeping the root `@pureform-mdx/core` entrypoint pure, zero-AST TypeScript utilities (token resolution, heading slugging, and code fence metadata parsing).
+
+## Why pure-GFM authoring and progressive downgrade
+
+MDX files that rely heavily on custom JSX lock content into a single web renderer. Pureform MDX pushes common documentation patterns (`> [!NOTE]` alerts, `tab="..."` code fences, `<details>` accordions) down to standard GFM syntax that upgrades at compile time in Vite — and pairs that with `@pureform-mdx/core/markdown` so explicit JSX components (`<Callout>`, `<Steps>`, `<CardGroup>`, `<MdxTabs>`, etc.) downgrade cleanly back to portable GFM for `llms.txt`, feeds, and raw `.md` endpoints.
+
+**Trade-off:** Custom app-specific JSX components only downgrade meaningfully if you register a matching `MdxDowngradeHandler`; otherwise the default fallback unwraps their children into plain Markdown.
+
+## Why Solid 2 and React 19 ship different build outputs
+
+`@pureform-mdx/solid-web` preserves `.jsx` output under the `"solid"` export condition because Solid 2 requires downstream Vite apps to compile reactive JSX expressions with `@solidjs/vite-plugin`. `@pureform-mdx/react-web` emits compiled `.mjs` with `"use client"` directives for React 19 and React Server Components. Despite the different packaging formats, both packages maintain strict API parity across `createMdxComponents()`, `docsComponents`, and `useMdxTokens()`.
+
+## Known limits
+
+- `pureformMdx()` targets Vite / Rollup (`@mdx-js/rollup`); Webpack and Turbopack pipelines are not supported out of the box (though `@pureform-mdx/core/rehype` and the `-web` component packages can be wired into any MDX compiler).
+- Dual-theme syntax highlighting requires installing the optional `@shikijs/rehype` peer dependency.
+
+For exact options and prop signatures, see the [Vite plugin reference](/docs/reference/vite-plugin), [Core API reference](/docs/reference/core-api), and [Components reference](/docs/reference/components).
