@@ -11,7 +11,9 @@ describe("pureformMdx vite plugin", () => {
     it("configures Solid preset with jsx: true, solid provider, and HTML class attributes", async () => {
         const opts = createMdxRollupOptions({ framework: "solid" });
         expect(opts.jsx).toBe(true);
-        expect(opts.providerImportSource).toBe("@pureform-mdx/solid/provider");
+        expect(opts.providerImportSource).toBe(
+            "@pureform-mdx/solid-web/provider",
+        );
 
         const plugin = pureformMdx({ framework: "solid" });
         expect(plugin.enforce).toBe("pre");
@@ -41,7 +43,9 @@ describe("pureformMdx vite plugin", () => {
             ) => Promise<{ code: string } | null>
         ).call({}, source, "/docs/intro.mdx");
 
-        expect(result?.code).toContain('from "@pureform-mdx/solid/provider"');
+        expect(result?.code).toContain(
+            'from "@pureform-mdx/solid-web/provider"',
+        );
         expect(result?.code).toContain("export const frontmatter");
         expect(result?.code).toContain('id="getting-started"');
         expect(result?.code).toContain('data-language="ts"');
@@ -53,7 +57,9 @@ describe("pureformMdx vite plugin", () => {
     it("configures React preset with react provider and automatic JSX runtime", async () => {
         const opts = createMdxRollupOptions({ framework: "react" });
         expect(opts.jsx).toBe(false);
-        expect(opts.providerImportSource).toBe("@pureform-mdx/react/provider");
+        expect(opts.providerImportSource).toBe(
+            "@pureform-mdx/react-web/provider",
+        );
 
         const plugin = pureformMdx({ framework: "react" });
         const transform =
@@ -68,7 +74,9 @@ describe("pureformMdx vite plugin", () => {
             ) => Promise<{ code: string } | null>
         ).call({}, "## Section One\n\nHello **world**.", "/docs/react.mdx");
 
-        expect(result?.code).toContain('from "@pureform-mdx/react/provider"');
+        expect(result?.code).toContain(
+            'from "@pureform-mdx/react-web/provider"',
+        );
         expect(result?.code).toContain('"section-one"');
     });
 
@@ -97,7 +105,9 @@ describe("pureformMdx vite plugin", () => {
                 id: string,
             ) => Promise<{ code: string } | null>
         ).call({}, "# Auto Solid", "/docs/auto.mdx");
-        expect(solidOut?.code).toContain('from "@pureform-mdx/solid/provider"');
+        expect(solidOut?.code).toContain(
+            'from "@pureform-mdx/solid-web/provider"',
+        );
 
         const reactPlugin = pureformMdx({ framework: "auto" });
         const reactConfigResolved =
@@ -123,7 +133,9 @@ describe("pureformMdx vite plugin", () => {
                 id: string,
             ) => Promise<{ code: string } | null>
         ).call({}, "# Auto React", "/docs/auto.mdx");
-        expect(reactOut?.code).toContain('from "@pureform-mdx/react/provider"');
+        expect(reactOut?.code).toContain(
+            'from "@pureform-mdx/react-web/provider"',
+        );
     });
 
     it("detects framework from package.json and throws when ambiguous or missing", () => {

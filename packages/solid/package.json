@@ -1,7 +1,7 @@
 {
     "name": "@pureform-mdx/solid",
     "version": "0.1.0-rc.9",
-    "description": "Solid 2 MDX provider, builtin pureform element renderers, and docs components",
+    "description": "Platform-agnostic Solid 2 MDX context provider and hook",
     "homepage": "https://github.com/pureform-design/pureform-mdx#readme",
     "bugs": {
         "url": "https://github.com/pureform-design/pureform-mdx/issues"
@@ -21,18 +21,11 @@
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",
-            "solid": "./dist/index.jsx",
-            "import": "./dist/index.jsx"
+            "import": "./dist/index.mjs"
         },
         "./provider": {
             "types": "./dist/provider.d.ts",
-            "solid": "./dist/provider.jsx",
-            "import": "./dist/provider.jsx"
-        },
-        "./docs": {
-            "types": "./dist/docs/index.d.ts",
-            "solid": "./dist/docs.jsx",
-            "import": "./dist/docs.jsx"
+            "import": "./dist/provider.mjs"
         },
         "./mdx": {
             "types": "./mdx.d.ts"
@@ -41,33 +34,18 @@
     "publishConfig": {
         "access": "public"
     },
-    "dependencies": {
-        "@pureform-mdx/core": "workspace:^"
-    },
     "devDependencies": {
+        "@pureform-mdx/core": "workspace:^",
         "@pureform-mdx/oxlint-config": "workspace:^",
         "@pureform-mdx/tsconfig": "workspace:^",
         "@pureform-mdx/vite-config": "workspace:^",
         "@pureform-mdx/vitest-config": "workspace:^",
-        "@pureform/solid": "catalog:",
-        "@pureform/styling": "catalog:",
-        "@pureform/styling-web": "catalog:",
-        "@solidjs/testing-library": "catalog:",
-        "@solidjs/vite-plugin": "catalog:",
-        "@solidjs/web": "catalog:",
-        "@testing-library/jest-dom": "catalog:",
-        "eslint-plugin-solid": "catalog:",
-        "jsdom": "catalog:",
         "solid-js": "catalog:",
         "typescript": "catalog:",
         "vite": "catalog:",
         "vitest": "catalog:"
     },
     "peerDependencies": {
-        "@pureform/solid": "catalog:",
-        "@pureform/styling": "catalog:",
-        "@pureform/styling-web": "catalog:",
-        "@solidjs/web": "catalog:peers",
         "solid-js": "catalog:peers"
     }
 }

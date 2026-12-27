@@ -1,8 +1,6 @@
 {
     "extends": "@pureform-mdx/tsconfig/types.json",
     "compilerOptions": {
-        "jsx": "preserve",
-        "jsxImportSource": "@solidjs/web",
         "outDir": "./dist",
         "rootDir": "./src"
     },

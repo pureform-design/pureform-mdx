@@ -16,7 +16,6 @@ export default createConfig({
                 entry: {
                     index: "src/index.ts",
                     provider: "src/provider.tsx",
-                    docs: "src/docs/index.ts",
                 },
                 formats: ["es"],
                 fileName: (_format, entryName) => `${entryName || "index"}.mjs`,
