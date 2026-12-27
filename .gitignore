@@ -39,6 +39,7 @@ dist
 /.agents/skills/swe-release
 /.agents/skills/swe-review
 /.agents/skills/swe-self-review
+/.agents/skills/swe-user-docs
 /.agents/skills/teach
 /.agents/skills/technical-writing
 /.agents/skills/to-questionnaire
@@ -52,7 +53,9 @@ dist
 /docs/guidelines/core
 /docs/guidelines/planning
 /docs/guidelines/reviewing
-# @@omni-managed:end c7dd74a4
+# @@omni-managed:end aed014dd
 
 .pureform
+.tanstack
+styled-system
 .agents/agent-choices.local.md

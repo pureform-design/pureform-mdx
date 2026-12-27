@@ -1,0 +1,82 @@
+---
+title: Core API reference
+description: Complete exports of @pureform-mdx/core, @pureform-mdx/core/rehype, @pureform-mdx/core/markdown, and @pureform-mdx/core/mdx.
+---
+
+`@pureform-mdx/core` is split into a browser-safe root entrypoint and Node/compile-time subpaths so browser bundles never pull in `unified`, `remark-*`, or `unist-*`.
+
+## `@pureform-mdx/core` (browser-safe root)
+
+### Tokens
+
+- `mdxTokenVar(vars, name)` — Resolves a single CSS custom property reference from a Pureform `vars` registry.
+- `resolveMdxTokens(vars?)` — Returns an `MdxTokens` object mapping semantic MDX token names to CSS custom property `var(...)` strings.
+
+### Links & headings
+
+- `slugifyHeading(text)` — Converts heading text to a URL-safe slug.
+- `createHeadingSlugger()` — Returns a stateful slugger that deduplicates repeated headings (`foo`, `foo-1`, `foo-2`).
+- `isExternalHref(href)` — Returns `true` for external protocols (`http:`, `https:`, `mailto:`, `tel:`, `//`).
+
+### Code fence metadata
+
+- `parseCodeMeta(meta)` — Parses a fenced code meta string into `CodeBlockMeta` (`title`, `highlightLines`, `showLineNumbers`, `tab`, `raw`).
+- `parseLineRange(spec)` — Parses a range expression such as `"1,3-5"` into a deduplicated sorted number array.
+- `extractLanguageFromClassName(className)` — Extracts the language token from a `language-*` class string.
+
+### Constants & types
+
+- `MDX_HTML_TAGS`, `DEFAULT_HEADING_TEXT_STYLES`, `GITHUB_ALERT_TONES`
+- `BaseMdxComponentOptions`, `CalloutTone`, `CodeBlockMeta`, `GitHubAlertType`, `HeadingLevel`, `HeadingTextStyles`, `MdxHtmlTag`, `MdxTokens`, `PureformTextStyle`, `TocEntry`
+
+## `@pureform-mdx/core/rehype`
+
+Compile-time HAST/rehype transforms composed by `@pureform-mdx/vite`:
+
+| Export | Options type | Description |
+| --- | --- | --- |
+| `rehypeHeadingSlugs` | `RehypeHeadingSlugsOptions` | Generates unique `id` slugs on `h1`–`h6` headings. |
+| `rehypeMdxToc` | `RehypeMdxTocOptions` | Exports a compile-time `toc` array of `TocEntry` items (`id`, `text`, `depth`). |
+| `rehypeAlerts` | — | Transforms GitHub-style blockquote alerts (`> [!NOTE]`, etc.) into `<Callout>`. |
+| `rehypeCodeMeta` | — | Lifts language, title, line highlights, and raw code onto `<pre>`. |
+| `rehypeCodeTabs` | — | Groups consecutive `tab="..."` code blocks into `<MdxTabs>`. |
+| `rehypeDetailsAccordion` | — | Upgrades `<details><summary>` elements into `<MdxAccordion>`. |
+| `rehypeRelativeLinks` | `RehypeRelativeLinksOptions` | Strips `.md`/`.mdx` extensions from relative hrefs. Also exports `normalizeRelativeMdxHref`. |
+| `rehypeSolidClassName` | — | Normalizes `className` to `class` for Solid 2 JSX output. |
+
+## `@pureform-mdx/core/markdown`
+
+Progressive MDX-to-GFM downgrade pipeline:
+
+| Export | Signature / Role |
+| --- | --- |
+| `mdxToMarkdown` | `(source: string, options?: MdxDowngradeOptions) => MdxToMarkdownResult` (`{ markdown, frontmatter }`) |
+| `remarkDowngradeMdx` | Remark plugin powering `mdxToMarkdown` for custom unified pipelines. |
+| `defaultDowngradeHandlers` | Built-in `MdxDowngradeRegistry` covering `Callout`, `CodeBlock`, `Steps`/`Step`, `CardGroup`/`DocCard`, `MdxTabs`/`MdxTab`, `MdxAccordion`/`MdxAccordionItem`, `MdxStepper`/`MdxStepperStep`, `Badge`, `Chip`, and raw `Tabs`/`Accordion`/`Stepper` parts. |
+| `toMdHref` | Default `MdxHrefRewriter` that rewrites internal page links to `.md` equivalents. |
+
+### `MdxDowngradeOptions`
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `handlers` | `MdxDowngradeRegistry` | `{}` | Custom component handlers merged over `defaultDowngradeHandlers`. |
+| `fallback` | `MdxDowngradeHandler` | Unwrap children | Handler invoked for JSX components not in the registry. |
+| `rewriteLinksToMd` | `boolean \| MdxHrefRewriter` | `false` | Rewrites internal Markdown links to `.md` targets (using `toMdHref` when `true`). |
+| `keepFrontmatter` | `boolean` | `false` | Preserves the YAML frontmatter block at the top of the emitted Markdown. |
+
+### `MdxDowngradeContext`
+
+Passed as the second argument to every `MdxDowngradeHandler` (`(node, ctx) => MdastNode[]`):
+
+- `transformChildren(children)` — Recursively downgrades child nodes.
+- `ensureFlow(nodes)` — Wraps stray phrasing nodes in paragraphs so they are valid block/flow content.
+- `getAttr(node, name)` — Reads a string JSX attribute value.
+- `getNumberAttr(node, name)` — Reads a numeric JSX attribute value.
+- `getItemsAttr(node, name)` — Parses an `items={[...]}` JSX array attribute (used by `MdxTabs` / `MdxStepper`).
+- `findChildren(node, tagName)` — Finds direct JSX child elements matching a tag name.
+- `text(nodes)` — Extracts plain text from an MDAST node list.
+- `rewriteHref(href)` — Applies the configured `rewriteLinksToMd` rewriter, if enabled.
+
+## `@pureform-mdx/core/mdx`
+
+Framework-agnostic TypeScript ambient declarations for `.mdx` and `.mdx?md` imports. For framework-typed default component exports, prefer `@pureform-mdx/solid-web/mdx` or `@pureform-mdx/react-web/mdx`.

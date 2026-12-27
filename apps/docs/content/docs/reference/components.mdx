@@ -1,0 +1,99 @@
+---
+title: Components reference
+description: Subpath exports, createMdxComponents() options, built-in HTML element mappings, and docs UI component props for Solid 2 and React 19.
+---
+
+Both `@pureform-mdx/solid-web` and `@pureform-mdx/react-web` expose identical component APIs and re-export `MDXProvider` and `useMDXComponents` from the platform-agnostic `@pureform-mdx/solid` and `@pureform-mdx/react` packages.
+
+## Subpath exports
+
+| Subpath | Contents |
+| --- | --- |
+| `.` (root) | `createMdxComponents`, `mdxComponents`, `docsComponents`, all docs UI components, `MDXProvider`, `useMDXComponents`, `useMdxTokens` |
+| `./provider` | `MDXProvider`, `useMDXComponents` (used as the default `providerImportSource` by `@pureform-mdx/vite`) |
+| `./docs` | `docsComponents` and every individual docs UI component |
+| `./mdx` | TypeScript ambient declarations for `.mdx` (framework-typed component, `frontmatter`, `toc`) and `.mdx?md` imports |
+
+## `createMdxComponents(options?: CreateMdxComponentsOptions)`
+
+Builds the complete `MDXComponents` map. A ready-to-use default instance is also exported as `mdxComponents`.
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `headings` | `Partial<HeadingTextStyles>` | `DEFAULT_HEADING_TEXT_STYLES` | Maps `h1`–`h6` to Pureform `Text` styles (`displaySmall` through `titleSmall`). |
+| `paragraphTextStyle` | `PureformTextStyle` | `"bodyLarge"` | Pureform `Text` style used for `<p>` paragraphs. |
+| `headingAnchors` | `boolean` | `true` | Renders hoverable `#` anchor links on headings that have an `id`. |
+| `copyButton` | `boolean` | `true` | Renders a Pureform `CopyButton` in fenced `<pre>` code block headers. |
+| `externalLinksNewTab` | `boolean` | `true` | Adds `target="_blank"` and `rel="noopener noreferrer"` to external `<a>` links. |
+| `stripedTables` | `boolean` | `false` | Enables alternating row backgrounds on GFM tables. |
+| `interactiveTaskLists` | `boolean` | `false` | Allows toggling GFM task list `Checkbox` items instead of rendering them read-only. |
+| `linkComponent` | `Component<LinkComponentProps>` | `undefined` | Custom router link component used for internal `<a>` links. |
+| `components` | `MDXComponents` | `{}` | Additional or override MDX components merged on top of the Pureform defaults. |
+
+## `useMdxTokens()`
+
+Reads the nearest `<PureformProvider>` registry and returns CSS custom property references (`MdxTokens`). Returns a reactive `Accessor<MdxTokens>` in `@pureform-mdx/solid-web` and an `MdxTokens` object in `@pureform-mdx/react-web`.
+
+## Built-in MDX element mapping
+
+| Markdown / HTML | Pureform component / styling |
+| --- | --- |
+| `h1`–`h6` | `Text` (`displaySmall` through `titleSmall`) + optional `#` anchor links |
+| `p`, `small` | `Text` (`bodyLarge`, `bodySmall`) |
+| `hr` | `Separator` |
+| `img` | `Media` |
+| `table`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td` | `Table.Root`, `Table.Header`, `Table.Body`, `Table.Footer`, `Table.HeaderRow`, `Table.Row`, `Table.FooterRow`, `Table.HeaderCell`, `Table.Cell`, `Table.FooterCell` |
+| `input[type="checkbox"]` (GFM task lists) | `Checkbox` |
+| `pre`, `code` | Token-styled code block with language/title header and `CopyButton` |
+| `a` | External link handling + optional SPA `linkComponent` |
+| `blockquote`, `kbd`, `mark`, `del`, `ul`, `ol`, `li` | Styled dynamically via host `registry.vars.tokenPrefix` CSS custom properties |
+
+## Docs UI components (`docsComponents`)
+
+Available from the package root or `./docs`:
+
+### `Callout`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `"note" \| "info" \| "tip" \| "warning" \| "danger"` | `"note"` | Semantic color container and default title. |
+| `title` | `string` | Tone label | Optional custom heading text. |
+| `children` | Element / ReactNode | — | Callout body content. |
+
+### `CodeBlock`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `code` | `string` (required) | — | Raw source text to display and copy. |
+| `language` | `string` | `undefined` | Language label shown in the header and `data-language`. |
+| `title` | `string` | `undefined` | Optional header title (overrides `language` in the header). |
+| `copyable` | `boolean` | `true` | Shows or hides the Pureform `CopyButton`. |
+
+### `Steps` and `Step`
+
+- `Steps`: Vertical all-visible numbered step container (`children`).
+- `Step`: `title?: string`, `step?: number` (auto-numbered when omitted), `children`.
+
+### `CardGroup` and `DocCard`
+
+- `CardGroup`: `columns?: number` (defaults to `2`), `children`.
+- `DocCard`: `title: string` (required), `description?: string`, `href?: string`, `variant?: "elevated" | "filled" | "outlined"` (defaults to `"outlined"`), `children`.
+
+### `MdxTabs` and `MdxTab`
+
+- `MdxTabs`: `items: readonly MdxTabItem[]` (required; strings or `{ value, label?, disabled? }`), `defaultValue?: string`, `scrollable?: boolean` (defaults to `true`), `"aria-label"?: string`, `children`.
+- `MdxTab`: `value: string` (required), `children`.
+
+### `MdxAccordion` and `MdxAccordionItem`
+
+- `MdxAccordion`: `multiple?: boolean`, `collapsible?: boolean` (defaults to `true`), `defaultValue?: readonly string[]`, `children`.
+- `MdxAccordionItem`: `value: string` (required), `title: string` (required), `description?: string`, `disabled?: boolean`, `children`.
+
+### `MdxStepper` and `MdxStepperStep`
+
+- `MdxStepper`: `items: readonly MdxStepperItem[]` (required; strings or `{ label, caption? }`), `defaultStep?: number` (defaults to `0`), `orientation?: "horizontal" | "vertical"` (defaults to `"horizontal"`), `showControls?: boolean` (defaults to `true`), `"aria-label"?: string`, `children`.
+- `MdxStepperStep`: `index: number` (required, 0-based), `children`.
+
+### Re-exported Pureform primitives
+
+`Tabs`, `Accordion`, `Stepper`, `Badge`, and `Chip` are re-exported directly from `@pureform/solid-web` / `@pureform/react-web` inside `docsComponents`.

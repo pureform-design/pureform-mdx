@@ -1,0 +1,37 @@
+---
+title: Documentation
+description: Render Markdown, GFM, and MDX with your host app's Pureform components and theme tokens in Solid 2 and React 19.
+---
+
+Pureform MDX is a comprehensive MDX (`@mdx-js/rollup`) integration for `@pureform`. It maps built-in Markdown and GFM elements to your host app's Pureform components and CSS tokens, upgrades pure-GFM syntax into interactive components at compile time, and provides a mirrored docs UI kit for **Solid 2** and **React 19**.
+
+Choose a section based on what you need right now:
+
+## Tutorials
+
+New to Pureform MDX and want a working page from scratch:
+
+- [Getting started with Pureform MDX](/docs/tutorials/getting-started) — Install `@pureform-mdx/vite` and `@pureform-mdx/solid-web` or `@pureform-mdx/react-web`, configure Vite, and render your first `.mdx` file.
+
+## How-to guides
+
+Already have a project and want to complete a specific task:
+
+- [Configure the Vite plugin and syntax highlighting](/docs/how-to/configure-vite-plugin) — Enable Shiki dual light/dark highlighting, customize frontmatter exports, and tune built-in rehype transforms.
+- [Use docs UI components and pure-GFM upgrades](/docs/how-to/use-docs-components) — Author alerts, tabbed code fences, accordions, callouts, steps, and doc cards.
+- [Downgrade MDX to plain Markdown](/docs/how-to/downgrade-mdx-to-markdown) — Import plain GFM with `?md`, emit `.md` files at build time, and extend `MdxDowngradeRegistry`.
+- [Customize element mappings and SPA links](/docs/how-to/customize-elements-and-links) — Wire a router `linkComponent`, override heading text styles, and resolve host tokens with `useMdxTokens`.
+
+## Reference
+
+Look up exact options, exports, and component props:
+
+- [Vite plugin reference](/docs/reference/vite-plugin) — `pureformMdx()` options, framework auto-detection, and emitted Markdown hooks.
+- [Core API reference](/docs/reference/core-api) — `@pureform-mdx/core`, `./rehype`, `./markdown`, and `./mdx` exports.
+- [Components reference](/docs/reference/components) — Built-in Markdown element mapping and docs UI components for Solid 2 and React 19.
+
+## Explanation
+
+Understand how the packages fit together and why they are designed this way:
+
+- [Architecture and host consumption](/docs/explanation/architecture) — Peer dependency consumption, `tokenVar` resolution, browser-safe core splitting, and framework parity.

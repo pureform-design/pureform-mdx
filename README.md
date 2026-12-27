@@ -122,15 +122,20 @@ export function DocsPage() {
 }
 ```
 
+## Documentation
+
+User documentation lives in [`apps/docs`](apps/docs) (built with Pureform Docs). Run `bun run --cwd apps/docs dev` to browse locally, or read the Markdown sources in [`apps/docs/content/docs`](apps/docs/content/docs).
+
 ## Docs UI components
 
-Both `@pureform-mdx/solid/docs` and `@pureform-mdx/react/docs` export:
+Both `@pureform-mdx/solid-web/docs` and `@pureform-mdx/react-web/docs` (also re-exported from the package root) export:
 
-- `Callout` (`tone`: `"note" | "info" | "tip" | "warning" | "danger"`, built on `Card.Root` + `Text`)
+- `Callout` (`tone`: `"note" | "info" | "tip" | "warning" | "danger"`, built on `Card` + `Text`)
 - `CodeBlock` (standalone code block with pureform `CopyButton`)
-- `Steps` & `Step` (multi-step guide list)
+- `Steps` & `Step` (vertical numbered multi-step guide list)
 - `CardGroup` & `DocCard` (responsive grid + navigation cards built on `Card`)
-- Re-exported pureform primitives ready for MDX: `Tabs`, `Accordion`, `Badge`, `Chip`
+- `MdxTabs` & `MdxTab`, `MdxAccordion` & `MdxAccordionItem`, `MdxStepper` & `MdxStepperStep` (ergonomic JSX wrappers backed by pureform compound primitives)
+- Re-exported pureform primitives ready for MDX: `Tabs`, `Accordion`, `Stepper`, `Badge`, `Chip`
 
 ## Development
 

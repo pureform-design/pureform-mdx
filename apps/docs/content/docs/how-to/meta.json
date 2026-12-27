@@ -1,0 +1,9 @@
+{
+    "title": "How-to guides",
+    "pages": [
+        "configure-vite-plugin",
+        "use-docs-components",
+        "downgrade-mdx-to-markdown",
+        "customize-elements-and-links"
+    ]
+}

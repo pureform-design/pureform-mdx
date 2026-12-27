@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/omni-oss/json-schemas/refs/heads/main/project.json
+name: "@pureform-mdx/docs-app"
+
+extends:
+  - "@workspace/omni/presets/ts-vite-app.omni.yaml"
+
+dependencies:
+  append:
+    - "@pureform-mdx/core"
+    - "@pureform-mdx/vite"
+    - "@pureform-mdx/solid"
+    - "@pureform-mdx/solid-web"
+    - "@pureform-mdx/tsconfig"
+
+tasks:
+  generate:
+    description: Generate Pureform Panda adapter files
+    command: node node_modules/@pureform/cli/dist/pureform.mjs generate
+    dependencies:
+      - "^build"
+    cache:
+      key:
+        defaults: true
+        files:
+          - "pureform.config.ts"
+          - "pureform.codegen.ts"
+  prepare:
+    description: Generate Panda CSS styled-system
+    command: bun x panda codegen
+    dependencies:
+      - generate
+    cache:
+      key:
+        defaults: true
+        files:
+          - "panda.config.ts"
+          - "pureform.config.ts"
+          - "pureform.codegen.ts"
+  build:
+    enabled: true
+    dependencies:
+      append:
+        - prepare
+  test:unit:
+    enabled: false
+  test:integration:
+    enabled: false
+  test:e2e:
+    enabled: false
+  test:
+    enabled: false
+  publish:
+    enabled: false
+
+meta:
+  publish: false
