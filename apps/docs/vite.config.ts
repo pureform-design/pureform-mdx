@@ -11,7 +11,9 @@ import { defineConfig } from "vite";
 
 import { codegen } from "./pureform.codegen.ts";
 
-const siteUrl = process.env.VITE_SITE_URL ?? "https://pureform-mdx.pages.dev";
+const siteUrl =
+    process.env.VITE_SITE_URL ??
+    "https://view-prod-kdwax6t1ef.launchpad.dpdns.org";
 
 export default defineConfig({
     plugins: [
