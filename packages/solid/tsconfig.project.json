@@ -1,8 +1,4 @@
 {
     "extends": "@pureform-mdx/tsconfig/base.json",
-    "compilerOptions": {
-        "jsx": "preserve",
-        "jsxImportSource": "@solidjs/web"
-    },
     "include": ["src"]
 }

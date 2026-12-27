@@ -6,16 +6,18 @@ A `bun` + `omni` monorepo structured identically to `pureform` (with `omni/prese
 
 ## Packages
 
-| Package                                           | Description                                                                                                                                                                                          |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`@pureform-mdx/core`](packages/core/README.md)   | Framework-agnostic MDX tag definitions, pureform CSS token resolver (`tokenVar`), link/slug & code meta parsers, and rehype plugins (`rehypeHeadingSlugs`, `rehypeCodeMeta`, `rehypeSolidClassName`) |
-| [`@pureform-mdx/vite`](packages/vite/README.md)   | Turnkey Vite / `@mdx-js/rollup` plugin preset (`pureformMdx({ framework: "solid" \| "react" })`) with GFM, frontmatter, heading slugs, code metadata, and Solid HTML attribute normalization         |
-| [`@pureform-mdx/solid`](packages/solid/README.md) | Solid 2 native `MDXProvider` & `useMDXComponents` (`./provider`), pureform built-in element map (`createMdxComponents`, `mdxComponents`), and docs UI components (`./docs`)                          |
-| [`@pureform-mdx/react`](packages/react/README.md) | React 19 native `MDXProvider` & `useMDXComponents` (`./provider`), pureform built-in element map (`createMdxComponents`, `mdxComponents`), and docs UI components (`./docs`)                         |
+| Package                                                   | Description                                                                                                                                                                                          |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`@pureform-mdx/core`](packages/core/README.md)           | Framework-agnostic MDX tag definitions, pureform CSS token resolver (`tokenVar`), link/slug & code meta parsers, and rehype plugins (`rehypeHeadingSlugs`, `rehypeCodeMeta`, `rehypeSolidClassName`) |
+| [`@pureform-mdx/vite`](packages/vite/README.md)           | Turnkey Vite / `@mdx-js/rollup` plugin preset (`pureformMdx({ framework: "solid" \| "react" })`) with GFM, frontmatter, heading slugs, code metadata, and Solid HTML attribute normalization         |
+| [`@pureform-mdx/solid`](packages/solid/README.md)         | Platform-agnostic Solid 2 `MDXProvider` & `useMDXComponents`                                                                                                                                         |
+| [`@pureform-mdx/solid-web`](packages/solid-web/README.md) | Web Solid 2 integration: re-exports `@pureform-mdx/solid` plus pureform built-in element map (`createMdxComponents`, `mdxComponents`) and docs UI components (`./docs`)                              |
+| [`@pureform-mdx/react`](packages/react/README.md)         | Platform-agnostic React 19 `MDXProvider` & `useMDXComponents`                                                                                                                                        |
+| [`@pureform-mdx/react-web`](packages/react-web/README.md) | Web React 19 integration: re-exports `@pureform-mdx/react` plus pureform built-in element map (`createMdxComponents`, `mdxComponents`) and docs UI components (`./docs`)                             |
 
 ## How host consumption works
 
-`@pureform-mdx/solid` and `@pureform-mdx/react` declare `@pureform/solid` / `@pureform/react`, `@pureform/styling`, and `@pureform/styling-web` as `peerDependencies` (`^0.1.0-rc.1`).
+`@pureform-mdx/solid-web` and `@pureform-mdx/react-web` declare `@pureform/solid-web` / `@pureform/react-web`, `@pureform/styling`, and `@pureform/styling-web` as `peerDependencies`.
 
 When your host app wraps its tree in `<PureformProvider registry={registry}>`, every MDX element and docs component automatically inherits:
 
@@ -59,8 +61,8 @@ import {
     MDXProvider,
     createMdxComponents,
     docsComponents,
-} from "@pureform-mdx/solid";
-import { PureformProvider } from "@pureform/solid";
+} from "@pureform-mdx/solid-web";
+import { PureformProvider } from "@pureform/solid-web";
 
 import { registry } from "./.pureform";
 import GettingStarted from "./content/getting-started.mdx";
@@ -99,8 +101,8 @@ import {
     MDXProvider,
     createMdxComponents,
     docsComponents,
-} from "@pureform-mdx/react";
-import { PureformProvider } from "@pureform/react";
+} from "@pureform-mdx/react-web";
+import { PureformProvider } from "@pureform/react-web";
 
 import { registry } from "./.pureform";
 import GettingStarted from "./content/getting-started.mdx";

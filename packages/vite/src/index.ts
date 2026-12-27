@@ -119,8 +119,8 @@ export interface PureformMdxOptions {
 }
 
 const DEFAULT_PROVIDER_SOURCE: Record<PureformMdxFramework, string> = {
-    solid: "@pureform-mdx/solid/provider",
-    react: "@pureform-mdx/react/provider",
+    solid: "@pureform-mdx/solid-web/provider",
+    react: "@pureform-mdx/react-web/provider",
 };
 
 export interface DetectFrameworkContext {
@@ -180,11 +180,15 @@ function detectFromPackageJson(root: string): PureformMdxFramework | undefined {
         ]);
         const hasSolid =
             deps.has("@pureform-mdx/solid") ||
+            deps.has("@pureform-mdx/solid-web") ||
             deps.has("@pureform/solid") ||
+            deps.has("@pureform/solid-web") ||
             deps.has("solid-js");
         const hasReact =
             deps.has("@pureform-mdx/react") ||
+            deps.has("@pureform-mdx/react-web") ||
             deps.has("@pureform/react") ||
+            deps.has("@pureform/react-web") ||
             deps.has("react");
         if (hasSolid && !hasReact) return "solid";
         if (hasReact && !hasSolid) return "react";

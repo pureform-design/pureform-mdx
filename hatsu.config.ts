@@ -57,7 +57,9 @@ export default defineConfig(githubActions(), {
                         "packages/core/**",
                         "packages/vite/**",
                         "packages/solid/**",
+                        "packages/solid-web/**",
                         "packages/react/**",
+                        "packages/react-web/**",
                         // @anchor:new-core-trigger
                     ],
                 },
@@ -67,7 +69,15 @@ export default defineConfig(githubActions(), {
                     { path: "packages/core/package.json", kind: "manifest" },
                     { path: "packages/vite/package.json", kind: "manifest" },
                     { path: "packages/solid/package.json", kind: "manifest" },
+                    {
+                        path: "packages/solid-web/package.json",
+                        kind: "manifest",
+                    },
                     { path: "packages/react/package.json", kind: "manifest" },
+                    {
+                        path: "packages/react-web/package.json",
+                        kind: "manifest",
+                    },
                     // @anchor:new-core-manifest
                     {
                         path: "bun.lock",
@@ -115,7 +125,15 @@ export default defineConfig(githubActions(), {
                         { name: "@pureform-mdx/core", dir: "packages/core" },
                         { name: "@pureform-mdx/vite", dir: "packages/vite" },
                         { name: "@pureform-mdx/solid", dir: "packages/solid" },
+                        {
+                            name: "@pureform-mdx/solid-web",
+                            dir: "packages/solid-web",
+                        },
                         { name: "@pureform-mdx/react", dir: "packages/react" },
+                        {
+                            name: "@pureform-mdx/react-web",
+                            dir: "packages/react-web",
+                        },
                         // @anchor:new-core-npm-package
                     ],
                 },

@@ -1,4 +1,4 @@
-/// <reference types="@pureform-mdx/solid/mdx" />
+/// <reference types="@pureform-mdx/solid-web/mdx" />
 /// <reference types="@pureform/bundler/client-web" />
 
 import {
@@ -6,10 +6,10 @@ import {
     createMdxComponents,
     docsComponents,
     type LinkComponentProps,
-} from "@pureform-mdx/solid";
-import { PureformProvider } from "@pureform/solid";
-import { Button } from "@pureform/solid/button";
-import { Text } from "@pureform/solid/text";
+} from "@pureform-mdx/solid-web";
+import { PureformProvider } from "@pureform/solid-web";
+import { Button } from "@pureform/solid-web/button";
+import { Text } from "@pureform/solid-web/text";
 import type { JSX } from "@solidjs/web";
 import { For, Show, createEffect, createSignal } from "solid-js";
 import { registry } from "virtual:pureform/registry";

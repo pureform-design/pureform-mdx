@@ -9,7 +9,7 @@ dependencies:
     - "@pureform-mdx/tsconfig"
     - "@pureform-mdx/core"
     - "@pureform-mdx/vite"
-    - "@pureform-mdx/solid"
+    - "@pureform-mdx/solid-web"
 
 tasks:
   test:unit:
