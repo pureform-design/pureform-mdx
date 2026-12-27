@@ -1,3 +1,8 @@
+## [v0.1.0-rc.10] - 2026-12-27
+
+#### Features
+- [**breaking**] split react/solid into base + *-web packages and upgrade @pureform/* to rc.11 (#31) - (2d2e6da) - Clarence Delmacio Manuel
+
 ## [v0.1.0-rc.9] - 2026-12-26
 
 #### Features
