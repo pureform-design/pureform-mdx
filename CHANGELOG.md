@@ -1,3 +1,8 @@
+## [v0.1.0-rc.12] - 2026-12-28
+
+#### Features
+- (**docs**) initialize Pureform MDX docs site (#36) - (fa7a854) - Clarence Delmacio Manuel
+
 ## [v0.1.0-rc.11] - 2026-12-27
 
 ## [v0.1.0-rc.10] - 2026-12-27
