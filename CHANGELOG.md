@@ -1,3 +1,8 @@
+## [v0.1.0-rc.13] - 2026-12-29
+
+#### Features
+- (**docs**) upgrade @pureform-docs/* to v0.1.0-rc.6 and configure cloudflare-pages (#45) - (cf74095) - Clarence Delmacio Manuel
+
 ## [v0.1.0-rc.12] - 2026-12-28
 
 #### Features

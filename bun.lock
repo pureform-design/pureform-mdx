@@ -99,7 +99,7 @@
     },
     "packages/core": {
       "name": "@pureform-mdx/core",
-      "version": "0.1.0-rc.12",
+      "version": "0.1.0-rc.13",
       "dependencies": {
         "@types/hast": "catalog:",
         "remark-frontmatter": "catalog:",
@@ -143,7 +143,7 @@
     },
     "packages/react": {
       "name": "@pureform-mdx/react",
-      "version": "0.1.0-rc.12",
+      "version": "0.1.0-rc.13",
       "devDependencies": {
         "@pureform-mdx/core": "workspace:^",
         "@pureform-mdx/oxlint-config": "workspace:^",
@@ -167,7 +167,7 @@
     },
     "packages/react-web": {
       "name": "@pureform-mdx/react-web",
-      "version": "0.1.0-rc.12",
+      "version": "0.1.0-rc.13",
       "dependencies": {
         "@pureform-mdx/core": "workspace:^",
         "@pureform-mdx/react": "workspace:^",
@@ -203,7 +203,7 @@
     },
     "packages/solid": {
       "name": "@pureform-mdx/solid",
-      "version": "0.1.0-rc.12",
+      "version": "0.1.0-rc.13",
       "devDependencies": {
         "@pureform-mdx/core": "workspace:^",
         "@pureform-mdx/oxlint-config": "workspace:^",
@@ -221,7 +221,7 @@
     },
     "packages/solid-web": {
       "name": "@pureform-mdx/solid-web",
-      "version": "0.1.0-rc.12",
+      "version": "0.1.0-rc.13",
       "dependencies": {
         "@pureform-mdx/core": "workspace:^",
         "@pureform-mdx/solid": "workspace:^",
@@ -268,7 +268,7 @@
     },
     "packages/vite": {
       "name": "@pureform-mdx/vite",
-      "version": "0.1.0-rc.12",
+      "version": "0.1.0-rc.13",
       "dependencies": {
         "@mdx-js/rollup": "catalog:",
         "@pureform-mdx/core": "workspace:^",
