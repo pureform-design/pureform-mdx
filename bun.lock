@@ -340,14 +340,14 @@
     "@pandacss/preset-panda": "^2.7.0",
     "@pandacss/preset-typography": "^2.7.0",
     "@pandacss/vite": "^2.7.0",
-    "@pureform-docs/ai": "^0.1.0-rc.6",
-    "@pureform-docs/core": "^0.1.0-rc.6",
-    "@pureform-docs/preset": "^0.1.0-rc.6",
-    "@pureform-docs/search-transformers": "^0.1.0-rc.6",
-    "@pureform-docs/solid-start": "^0.1.0-rc.6",
-    "@pureform-docs/solid-web": "^0.1.0-rc.6",
-    "@pureform-docs/tanstack-router": "^0.1.0-rc.6",
-    "@pureform-docs/vite": "^0.1.0-rc.6",
+    "@pureform-docs/ai": "^0.1.0-rc.7",
+    "@pureform-docs/core": "^0.1.0-rc.7",
+    "@pureform-docs/preset": "^0.1.0-rc.7",
+    "@pureform-docs/search-transformers": "^0.1.0-rc.7",
+    "@pureform-docs/solid-start": "^0.1.0-rc.7",
+    "@pureform-docs/solid-web": "^0.1.0-rc.7",
+    "@pureform-docs/tanstack-router": "^0.1.0-rc.7",
+    "@pureform-docs/vite": "^0.1.0-rc.7",
     "@pureform/anatomy": "^0.1.0-rc.15",
     "@pureform/binding-core": "^0.1.0-rc.15",
     "@pureform/binding-web": "^0.1.0-rc.15",
@@ -841,23 +841,23 @@
 
     "@protobufjs/utf8": ["@protobufjs/utf8@1.1.2", "", {}, "sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug=="],
 
-    "@pureform-docs/ai": ["@pureform-docs/ai@0.1.0-rc.6", "", { "dependencies": { "@modelcontextprotocol/sdk": "^1.32.3", "@pureform-docs/core": "^0.1.0-rc.6", "zod": "^4.6.7" }, "peerDependencies": { "@mlc-ai/web-llm": ">=0.2.0", "ai": ">=5.0.0" }, "optionalPeers": ["@mlc-ai/web-llm", "ai"] }, "sha512-FSO92Rlu1+lQj07JrIvjZJ/TDzods142Bzw6as+GIMGCPMWK3AzuJiOmPJXUIgZ8mSjkRHAPuZ0EfhpTtsgeVA=="],
+    "@pureform-docs/ai": ["@pureform-docs/ai@0.1.0-rc.7", "", { "dependencies": { "@modelcontextprotocol/sdk": "^1.32.3", "@pureform-docs/core": "^0.1.0-rc.7", "zod": "^4.6.7" }, "peerDependencies": { "@mlc-ai/web-llm": ">=0.2.0", "ai": ">=5.0.0" }, "optionalPeers": ["@mlc-ai/web-llm", "ai"] }, "sha512-v0c2r+hRUWJPZngSur2b/GEwT2CyPy6cXUHugJ86Z1l76msdmvE5wIBiicPCATLIQw/QRp1uVJElCmKaisiA0g=="],
 
-    "@pureform-docs/core": ["@pureform-docs/core@0.1.0-rc.6", "", { "dependencies": { "@pureform-mdx/core": "^0.1.0-rc.12", "marked": "^18.4.2", "zod": "^4.6.7" } }, "sha512-Dt+2SABOthEwKBmfqCis6BfQnqijBlW2FiPS/ULun+4ydCE54U/LLY63IvzgtK4CWPSQwLBsRaIwVRXK66sEeQ=="],
+    "@pureform-docs/core": ["@pureform-docs/core@0.1.0-rc.7", "", { "dependencies": { "@pureform-mdx/core": "^0.1.0-rc.14", "marked": "^18.4.2", "zod": "^4.6.7" } }, "sha512-KcLeBStbAK2rOnGUQQmeCVqRCD/DxTcuUS2V4KKQkEkvm36HbNjlItmkMZBuganykW9Zebq9oaUaAEJANhQL0Q=="],
 
-    "@pureform-docs/preset": ["@pureform-docs/preset@0.1.0-rc.6", "", { "peerDependencies": { "@pureform/core": "^0.1.0-rc.13", "@pureform/preset": "^0.1.0-rc.13", "@pureform/theme": "^0.1.0-rc.13" } }, "sha512-Xn6PdYmYSgbxXe1SHin4hG1txgOfgeolutwtr0MLqS9Ugdx94Ou0KfH/k3eRD0WoD7XZ85Uhg+Q3LVow6Ykrcw=="],
+    "@pureform-docs/preset": ["@pureform-docs/preset@0.1.0-rc.7", "", { "peerDependencies": { "@pureform/core": "^0.1.0-rc.15", "@pureform/preset": "^0.1.0-rc.15", "@pureform/theme": "^0.1.0-rc.15" } }, "sha512-hiyN/3zbCQnN7PCwUYLzJqGb5E8X0d4h+ok/4A93cCWHG9v76DonQGfJRa3341Y2NyNjWxkYfHxENPZilTU8EQ=="],
 
-    "@pureform-docs/search-transformers": ["@pureform-docs/search-transformers@0.1.0-rc.6", "", { "dependencies": { "@pureform-docs/core": "^0.1.0-rc.6" }, "peerDependencies": { "@huggingface/transformers": "^3.0.0" } }, "sha512-qaXdNGwAgef5SgYEgSTqpNhjwpgiF557lm/+HDMZh3m7yCudU/5Gw7047dK5XJYJ2LNYSxRtXwG0z+duvzEc7w=="],
+    "@pureform-docs/search-transformers": ["@pureform-docs/search-transformers@0.1.0-rc.7", "", { "dependencies": { "@pureform-docs/core": "^0.1.0-rc.7" }, "peerDependencies": { "@huggingface/transformers": "^3.0.0" } }, "sha512-T9E75kvhL9mUR2S94YV+DoQXctDYSVwCQ0sflpurhpywW6pZE2ki6VOD7PCsg0IfQS4mEt3ud/o4oqJDis57wA=="],
 
-    "@pureform-docs/solid": ["@pureform-docs/solid@0.1.0-rc.6", "", { "dependencies": { "@pureform-docs/core": "^0.1.0-rc.6" }, "peerDependencies": { "@pureform-mdx/solid": "^0.1.0-rc.12", "solid-js": "^2.0.0" } }, "sha512-UUQI8O4AtjHc5lrqveSqRDs7A0bDT5ji3KbqXorugCTGbVv5pgTbRiMS7ufn808dLgji6SElijlHCHfXiWnnwg=="],
+    "@pureform-docs/solid": ["@pureform-docs/solid@0.1.0-rc.7", "", { "dependencies": { "@pureform-docs/core": "^0.1.0-rc.7" }, "peerDependencies": { "@pureform-mdx/solid": "^0.1.0-rc.14", "solid-js": "^2.0.0" } }, "sha512-9iobxDmoiJilIOjYG3nKtxcvckZfl0fhwzor94AF54BHmqiTRRbUXk29NRi4/j8mOxTP3MHsdPYgt3MMz/nk+A=="],
 
-    "@pureform-docs/solid-start": ["@pureform-docs/solid-start@0.1.0-rc.6", "", { "dependencies": { "@pureform-docs/core": "^0.1.0-rc.6", "@pureform-docs/solid-web": "^0.1.0-rc.6" }, "peerDependencies": { "@solidjs/router": "^2.0.0", "@solidjs/vite-plugin": "^3.0.0", "@solidjs/web": "^2.0.0", "@tanstack/solid-router": "^2.0.0-rc.1", "solid-js": "^2.0.0" }, "optionalPeers": ["@solidjs/router", "@solidjs/vite-plugin", "@tanstack/solid-router"] }, "sha512-vIwMrtewKfirHdus67Mx/KBINvXamjuvPAljfwfxBfLs16KYvZeG6X63cqLRJq++BmXjG+sGDzaIY8E6cnDbxA=="],
+    "@pureform-docs/solid-start": ["@pureform-docs/solid-start@0.1.0-rc.7", "", { "dependencies": { "@pureform-docs/core": "^0.1.0-rc.7", "@pureform-docs/solid-web": "^0.1.0-rc.7" }, "peerDependencies": { "@solidjs/router": "^2.0.0", "@solidjs/vite-plugin": "^3.0.0", "@solidjs/web": "^2.0.0", "@tanstack/solid-router": "^2.0.0-rc.1", "solid-js": "^2.0.0" }, "optionalPeers": ["@solidjs/router", "@solidjs/vite-plugin", "@tanstack/solid-router"] }, "sha512-LDWXMCi1nAcgzWcTYWpv/wv7J6clM3vHkkQ36LvR7X9073gnztmd0haBBkh40cd3YgriSy7DshKWVNfuTxpZig=="],
 
-    "@pureform-docs/solid-web": ["@pureform-docs/solid-web@0.1.0-rc.6", "", { "dependencies": { "@pureform-docs/core": "^0.1.0-rc.6", "@pureform-docs/solid": "^0.1.0-rc.6", "@pureform/icons-lucide": "^0.1.0-rc.13", "lucide": "^0.562.0" }, "peerDependencies": { "@pureform-mdx/solid": "^0.1.0-rc.12", "@pureform-mdx/solid-web": "^0.1.0-rc.12", "@pureform/solid-web": "^0.1.0-rc.13", "@pureform/styling": "^0.1.0-rc.13", "@pureform/styling-web": "^0.1.0-rc.13", "@solidjs/web": "^2.0.0", "solid-js": "^2.0.0" } }, "sha512-N4H/F7uwomUDmv+/wBqp3CSxSIRHgVmR8d9cF/4kJFr6HczyLoXRKgSpU3toH3F1+71JO+pKOVdv+j2pDnRdwA=="],
+    "@pureform-docs/solid-web": ["@pureform-docs/solid-web@0.1.0-rc.7", "", { "dependencies": { "@pureform-docs/core": "^0.1.0-rc.7", "@pureform-docs/solid": "^0.1.0-rc.7", "@pureform/icons-lucide": "^0.1.0-rc.15", "lucide": "^0.562.0" }, "peerDependencies": { "@pureform-mdx/solid": "^0.1.0-rc.14", "@pureform-mdx/solid-web": "^0.1.0-rc.14", "@pureform/solid-web": "^0.1.0-rc.15", "@pureform/styling": "^0.1.0-rc.15", "@pureform/styling-web": "^0.1.0-rc.15", "@solidjs/web": "^2.0.0", "solid-js": "^2.0.0" } }, "sha512-LLgeg6K9uaDYSVGeKtc9m1JZjYmAH5MQJNbfw2ovC22Q8cn0fnbwiLzYB7FYCzv1PIclidTWz9xn6Cp5LWjLaA=="],
 
-    "@pureform-docs/tanstack-router": ["@pureform-docs/tanstack-router@0.1.0-rc.6", "", { "dependencies": { "@pureform-docs/core": "^0.1.0-rc.6" } }, "sha512-HNiv66w8mKjbmCxKhjQXeXWkgtd9jISK158e8I2wWhp7uXLxBdjUkpqgD8HHJabCDIJ+C5WGUjRlh6PYYWEkMQ=="],
+    "@pureform-docs/tanstack-router": ["@pureform-docs/tanstack-router@0.1.0-rc.7", "", { "dependencies": { "@pureform-docs/core": "^0.1.0-rc.7" } }, "sha512-7mNHWoloa7OQSHfbU1oBPVfNYMqVE2mszz0YjggVUyJZilRhNQnmtFb/Me8EcwWRXHjI92s06wvrGTmwPxvwxA=="],
 
-    "@pureform-docs/vite": ["@pureform-docs/vite@0.1.0-rc.6", "", { "dependencies": { "@fontsource/inter": "^5.3.2", "@pureform-docs/core": "^0.1.0-rc.6", "@pureform-mdx/core": "^0.1.0-rc.12", "@pureform-mdx/vite": "^0.1.0-rc.12", "@resvg/resvg-js": "^2.6.2", "@shikijs/rehype": "^4.6.1", "@vscode/tree-sitter-wasm": "^0.3.1", "satori": "^0.67.1" }, "peerDependencies": { "vite": "^6.0.0 || ^7.0.0 || ^8.0.0" } }, "sha512-cqwhKzr+jywPKN7LQJ+x8WpFEO2JVRtLKsqiXDDLWO/lP3EUqWRVao+VrDQ4+tzBiUYZp8OfE/18afXQL9FDCw=="],
+    "@pureform-docs/vite": ["@pureform-docs/vite@0.1.0-rc.7", "", { "dependencies": { "@fontsource/inter": "^5.3.2", "@pureform-docs/core": "^0.1.0-rc.7", "@pureform-mdx/core": "^0.1.0-rc.14", "@pureform-mdx/vite": "^0.1.0-rc.14", "@resvg/resvg-js": "^2.6.2", "@shikijs/rehype": "^4.6.1", "@vscode/tree-sitter-wasm": "^0.3.1", "satori": "^0.67.1" }, "peerDependencies": { "vite": "^6.0.0 || ^7.0.0 || ^8.0.0" } }, "sha512-eXsFOAMFhqfGICjg3g2GYCWXjCJRxM+N7j4Pkn+xXbZFLgXyjiY1f0GoqBi+6YWHhAFWvc7un7zIZN1NsKx8lQ=="],
 
     "@pureform-mdx/core": ["@pureform-mdx/core@workspace:packages/core"],
 
