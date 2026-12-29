@@ -1,3 +1,8 @@
+## [v0.1.0-rc.14] - 2026-12-29
+
+#### Features
+- upgrade @pureform/* to ^0.1.0-rc.15 and emit pureform.usage.json manifests (#47) - (de78a68) - Clarence Delmacio Manuel
+
 ## [v0.1.0-rc.13] - 2026-12-29
 
 #### Features
