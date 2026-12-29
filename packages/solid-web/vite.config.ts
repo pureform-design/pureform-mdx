@@ -1,4 +1,5 @@
 import { createConfig } from "@pureform-mdx/vite-config/library";
+import { pureformScanner } from "@pureform/bundler/vite";
 import type { Plugin } from "vite";
 
 import packageJson from "./package.json" with { type: "json" };
@@ -29,7 +30,7 @@ const declarationsBesideEntries = (): Plugin => ({
 export default createConfig({
     package: packageJson,
     overrides: {
-        plugins: [declarationsBesideEntries()],
+        plugins: [declarationsBesideEntries(), pureformScanner()],
         // Preserve JSX so the host app's @solidjs/vite-plugin compiles it for DOM or SSR.
         oxc: false,
         build: {

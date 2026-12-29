@@ -1,10 +1,12 @@
 import { createConfig } from "@pureform-mdx/vite-config/library";
+import { pureformScanner } from "@pureform/bundler/vite";
 
 import packageJson from "./package.json" with { type: "json" };
 
 export default createConfig({
     package: packageJson,
     overrides: {
+        plugins: [pureformScanner()],
         build: {
             lib: {
                 entry: {

@@ -36,7 +36,8 @@
             "types": "./dist/markdown/index.d.ts",
             "import": "./dist/markdown.mjs",
             "require": "./dist/markdown.mjs"
-        }
+        },
+        "./pureform.usage.json": "./dist/pureform.usage.json"
     },
     "publishConfig": {
         "access": "public"
@@ -56,6 +57,7 @@
         "@pureform-mdx/tsconfig": "workspace:^",
         "@pureform-mdx/vite-config": "workspace:^",
         "@pureform-mdx/vitest-config": "workspace:^",
+        "@pureform/bundler": "catalog:",
         "@pureform/styling-web": "catalog:",
         "typescript": "catalog:",
         "vite": "catalog:",

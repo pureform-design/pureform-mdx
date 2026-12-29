@@ -36,7 +36,8 @@
         },
         "./mdx": {
             "types": "./mdx.d.ts"
-        }
+        },
+        "./pureform.usage.json": "./dist/pureform.usage.json"
     },
     "publishConfig": {
         "access": "public"
@@ -50,6 +51,7 @@
         "@pureform-mdx/tsconfig": "workspace:^",
         "@pureform-mdx/vite-config": "workspace:^",
         "@pureform-mdx/vitest-config": "workspace:^",
+        "@pureform/bundler": "catalog:",
         "@pureform/solid-web": "catalog:",
         "@pureform/styling": "catalog:",
         "@pureform/styling-web": "catalog:",
