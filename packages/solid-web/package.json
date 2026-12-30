@@ -31,8 +31,8 @@
         },
         "./docs": {
             "types": "./dist/docs/index.d.ts",
-            "solid": "./dist/docs.jsx",
-            "import": "./dist/docs.jsx"
+            "solid": "./dist/docs/index.jsx",
+            "import": "./dist/docs/index.jsx"
         },
         "./mdx": {
             "types": "./mdx.d.ts"
