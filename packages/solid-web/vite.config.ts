@@ -30,7 +30,10 @@ const declarationsBesideEntries = (): Plugin => ({
 export default createConfig({
     package: packageJson,
     overrides: {
-        plugins: [declarationsBesideEntries(), pureformScanner()],
+        plugins: [
+            declarationsBesideEntries(),
+            pureformScanner({ exclude: ["src/tokens.ts"] }),
+        ],
         // Preserve JSX so the host app's @solidjs/vite-plugin compiles it for DOM or SSR.
         oxc: false,
         build: {

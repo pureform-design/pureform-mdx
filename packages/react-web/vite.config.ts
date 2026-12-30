@@ -6,7 +6,7 @@ import packageJson from "./package.json" with { type: "json" };
 export default createConfig({
     package: packageJson,
     overrides: {
-        plugins: [pureformScanner()],
+        plugins: [pureformScanner({ exclude: ["src/tokens.ts"] })],
         build: {
             rolldownOptions: {
                 onLog(level, log, handler) {
