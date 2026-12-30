@@ -1,3 +1,8 @@
+## [v0.1.0-rc.15] - 2026-12-30
+
+#### Features
+- upgrade @pureform/* to 0.1.0-rc.16 and exclude tokens.ts from scanner (#50) - (717ee5a) - Clarence Delmacio Manuel
+
 ## [v0.1.0-rc.14] - 2026-12-29
 
 #### Features
