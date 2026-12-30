@@ -1,6 +1,6 @@
 {
     "name": "@pureform-mdx/solid",
-    "version": "0.1.0-rc.14",
+    "version": "0.1.0-rc.15",
     "description": "Platform-agnostic Solid 2 MDX context provider and hook",
     "homepage": "https://github.com/pureform-design/pureform-mdx#readme",
     "bugs": {
