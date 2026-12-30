@@ -6,7 +6,7 @@ import packageJson from "./package.json" with { type: "json" };
 export default createConfig({
     package: packageJson,
     overrides: {
-        plugins: [pureformScanner({ exclude: ["src/tokens.ts"] })],
+        plugins: [pureformScanner()],
         // Preserve JSX so the host app's @solidjs/vite-plugin compiles it for DOM or SSR.
         oxc: false,
         build: {
