@@ -1,6 +1,6 @@
 {
     "name": "@pureform-mdx/solid-web",
-    "version": "0.1.0-rc.19",
+    "version": "0.1.0-rc.20",
     "description": "Solid 2 Web MDX provider, builtin pureform element renderers, and docs components",
     "homepage": "https://github.com/pureform-design/pureform-mdx#readme",
     "bugs": {
